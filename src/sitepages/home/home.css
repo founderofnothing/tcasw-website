@@ -1,0 +1,125 @@
+/* =========================================
+   HOME
+========================================= */
+
+.tcasw-home {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* FIXED HERO VIDEO */
+
+.tcasw-home-hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  z-index: 0;
+  overflow: hidden;
+  background: #101820;
+}
+
+.tcasw-home-hero .tcasw-hero {
+  width: 100%;
+  height: 100%;
+}
+
+/* HERO SPACER */
+
+.tcasw-home-hero-spacer {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  pointer-events: none;
+}
+
+/* EVENTS */
+
+.tcasw-home-events {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f1;
+  overflow: visible;
+}
+
+.tcasw-home-events .tcasw-notice {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: #114c5a;
+}
+
+.tcasw-home-events .tcasw-events {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: #f4f4f1;
+}
+
+/* ABOUT */
+
+.tcasw-home-about {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: #ffffff;
+}
+
+/* CAMPUS */
+
+.tcasw-home-campus {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: #ffffff;
+}
+
+/* FOOTER
+   Keep this wrapper transparent. The fixed hero
+   video remains behind it and is visible through
+   the footer's frosted-glass backdrop surface.
+*/
+
+.tcasw-home-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .tcasw-home-hero,
+  .tcasw-home-hero-spacer {
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .tcasw-home-hero,
+  .tcasw-home-hero-spacer {
+    height: 100svh;
+    min-height: 600px;
+  }
+}

@@ -1,0 +1,234 @@
+/* =========================================
+   DIRECTOR EDITORIAL SPLIT LAYOUT
+   Matching the Chairman page
+========================================= */
+
+.director-editorial {
+  --director-ink: #171a19;
+  --director-green: #45a987;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  margin-block: clamp(1.25rem, 3.5vh, 3rem);
+  min-height: calc(100vh - 2 * clamp(1.25rem, 3.5vh, 3rem));
+  background: #fff;
+  color: var(--director-ink);
+  overflow: hidden;
+}
+
+.director-editorial * {
+  box-sizing: border-box;
+}
+
+.director-editorial-portrait {
+  position: relative;
+  min-width: 0;
+  min-height: calc(100vh - 2 * clamp(1.25rem, 3.5vh, 3rem));
+  overflow: hidden;
+  background: #174b48;
+}
+
+.director-editorial-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.director-editorial-portrait::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, transparent 48%, rgba(0, 30, 29, .12) 65%, rgba(0, 25, 24, .76) 100%),
+    linear-gradient(90deg, rgba(0, 35, 33, .12), transparent 65%);
+  pointer-events: none;
+}
+
+.director-editorial-identity {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1.5rem, 4.2vw, 4.5rem);
+  right: 2rem;
+  bottom: clamp(2rem, 5vw, 4.5rem);
+  color: #fff;
+}
+
+.director-editorial-identity h1 {
+  margin: 0;
+  color: #fff;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(2.2rem, 4.2vw, 4.8rem);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+
+.director-editorial-identity h1 strong {
+  font-weight: 600;
+}
+
+.director-editorial-identity p {
+  margin: 1rem 0 0;
+  color: rgba(255,255,255,.9);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(.8rem, 1vw, 1rem);
+  font-weight: 400;
+  letter-spacing: .015em;
+}
+
+.director-editorial-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: calc(100vh - 2 * clamp(1.25rem, 3.5vh, 3rem));
+  padding: clamp(2.5rem, 5vw, 5.5rem) clamp(2rem, 5.4vw, 6rem);
+  background: #fff;
+}
+
+.director-editorial-kicker {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+}
+
+.director-editorial-kicker span {
+  flex: 0 0 auto;
+  width: .55rem;
+  height: .55rem;
+  margin-top: .25rem;
+  background: var(--director-green);
+}
+
+.director-editorial-kicker p {
+  max-width: 12rem;
+  margin: 0;
+  color: #353a38;
+  font-family: "Poppins", sans-serif;
+  font-size: .68rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: .01em;
+}
+
+.director-editorial-quote {
+  width: 100%;
+  margin: clamp(3rem, 6vw, 6rem) 0 auto;
+  padding: 0;
+}
+
+.director-editorial-quote-mark {
+  display: block;
+  margin-bottom: .4rem;
+  color: var(--director-ink);
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 3vw, 3.4rem);
+  font-weight: 700;
+  line-height: .7;
+}
+
+.director-editorial-quote h2 {
+  max-width: 760px;
+  margin: 0;
+  color: #171a19;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(1.45rem, 2.55vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -.065em;
+}
+
+.director-editorial-quote h2 span {
+  color: #a1a4a2;
+}
+
+.director-editorial-supporting {
+  max-width: 650px;
+  margin-top: clamp(3rem, 5vw, 5rem);
+}
+
+.director-editorial-supporting p {
+  margin: 0 0 1.2rem;
+  color: #282d2b;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(.82rem, 1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (max-width: 850px) {
+  .director-editorial {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    margin-block: 1.25rem;
+  }
+
+  .director-editorial-portrait {
+    min-height: 0;
+    height: min(112vw, 760px);
+  }
+
+  .director-editorial-image {
+    object-position: center 22%;
+  }
+
+  .director-editorial-identity {
+    left: 1.5rem;
+    bottom: 2rem;
+  }
+
+  .director-editorial-identity h1 {
+    font-size: clamp(2.4rem, 9vw, 4.5rem);
+  }
+
+  .director-editorial-content {
+    min-height: 0;
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .director-editorial-quote {
+    margin: 4rem 0 3rem;
+  }
+
+  .director-editorial-quote h2 {
+    font-size: clamp(1.55rem, 6vw, 2.6rem);
+  }
+
+  .director-editorial-supporting {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .director-editorial-portrait {
+    height: 120vw;
+    max-height: 590px;
+  }
+
+  .director-editorial-content {
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .director-editorial-kicker p {
+    font-size: .62rem;
+  }
+
+  .director-editorial-quote {
+    margin: 3.5rem 0 2.5rem;
+  }
+
+  .director-editorial-quote h2 {
+    font-size: clamp(1.4rem, 7vw, 2rem);
+    line-height: 1.4;
+  }
+
+  .director-editorial-supporting p {
+    font-size: .85rem;
+    line-height: 1.65;
+  }
+}

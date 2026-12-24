@@ -1,0 +1,45 @@
+/* =========================================
+   TCASW FONT FAMILIES
+========================================= */
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+.tcasw-display-title {
+  font-family: "Unbounded", sans-serif;
+}
+
+.tcasw-subtitle {
+  font-family: "Poppins", sans-serif;
+}
+
+.tcasw-paragraph {
+  font-family: "Poppins", sans-serif;
+}  
+
+/* GLOBAL RESET */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}

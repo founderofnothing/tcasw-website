@@ -1,0 +1,55 @@
+.tcasw-gallery-page {
+  background: var(--tcasw-page-bg);
+}
+
+.tcasw-gallery-page h1 {
+  color: var(--tcasw-heading);
+}
+
+
+
+
+.tcasw-gallery-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 140px 5% 80px;
+  box-sizing: border-box;
+}
+
+.tcasw-gallery-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.tcasw-gallery-container h1 {
+  font-family: "Unbounded", sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.tcasw-gallery-container p {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #bdbdbd;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .tcasw-gallery-page {
+    padding: 120px 6% 60px;
+  }
+
+  .tcasw-gallery-container h1 {
+    font-size: 32px;
+  }
+
+  .tcasw-gallery-container p {
+    font-size: 14px;
+  }
+}

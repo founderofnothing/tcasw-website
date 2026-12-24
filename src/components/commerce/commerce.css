@@ -1,0 +1,616 @@
+
+/* =========================================
+   COMMERCE PAGE
+========================================= */
+
+.commerce-page {
+  --commerce-teal: #114c5a;
+  --commerce-dark: #172426;
+  --commerce-muted: #707b7c;
+  --commerce-light: #f0f3ef;
+  --commerce-accent: #ffc801;
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: var(--commerce-light);
+  color: var(--commerce-dark);
+}
+
+/* =========================================
+   PINNED HERO
+========================================= */
+
+.commerce-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--commerce-dark);
+}
+
+/* =========================================
+   VIDEO BACKGROUND
+========================================= */
+
+.commerce-video-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.commerce-background-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.commerce-video-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(23, 36, 38, 0.72) 0%,
+      rgba(23, 36, 38, 0.35) 55%,
+      rgba(23, 36, 38, 0.2) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(23, 36, 38, 0.5) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+}
+
+/* Very light black tint when programme panel appears */
+
+.commerce-programme-video-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   TEXT REVEAL OVERLAY
+========================================= */
+
+.commerce-reveal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* =========================================
+   DEPARTMENT INTRODUCTION
+========================================= */
+
+.commerce-department-info {
+  position: absolute;
+  z-index: 4;
+  top: 46%;
+  left: 50%;
+  width: 76%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  color: var(--commerce-light);
+
+  transform: none;
+  will-change: left, width, transform;
+}
+
+.commerce-section-label {
+  display: block;
+  margin-bottom: 22px;
+
+  color: var(--commerce-accent);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.commerce-department-title {
+  margin: 0;
+  color: var(--commerce-light);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(42px, 5.5vw, 82px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.075em;
+}
+
+.commerce-department-title span {
+  color: var(--commerce-accent);
+}
+
+.commerce-department-description {
+  width: 100%;
+  max-width: 620px;
+  margin: 26px auto 0;
+
+  color: rgba(240, 243, 239, 0.86);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FROSTED PROGRAMME PANEL
+========================================= */
+
+.commerce-course-panel {
+  position: absolute;
+  z-index: 5;
+
+  top: 50%;
+  right: 7%;
+
+  width: min(410px, 36%);
+  max-height: calc(100svh - 70px);
+
+  padding: 30px;
+
+  color: var(--commerce-dark);
+
+  /* Frosted glass appearance */
+  background: rgba(240, 243, 239, 0.76);
+
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 5px;
+
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+  backdrop-filter: blur(28px) saturate(135%);
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.16),
+    0 5px 20px rgba(17, 76, 90, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  /* GSAP controls vertical positioning */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 36, 38, 0.28) transparent;
+
+  will-change: transform, opacity;
+}
+
+.commerce-course-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.commerce-course-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.commerce-course-panel::-webkit-scrollbar-thumb {
+  background: rgba(23, 36, 38, 0.28);
+  border-radius: 10px;
+}
+
+/* =========================================
+   COURSE PANEL HEADER
+========================================= */
+
+.commerce-course-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid rgba(23, 36, 38, 0.16);
+}
+
+.commerce-course-eyebrow {
+  display: block;
+
+  color: var(--commerce-teal);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.commerce-course-header h2 {
+  margin: 9px 0 0;
+
+  color: var(--commerce-dark);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.commerce-course-count {
+  color: rgba(23, 36, 38, 0.38);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+/* =========================================
+   COURSE LIST
+========================================= */
+
+.commerce-course-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.commerce-course-card {
+  width: 100%;
+  border-bottom: 1px solid rgba(23, 36, 38, 0.14);
+}
+
+.commerce-course-item {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 35px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+
+  padding: 17px 0;
+
+  color: var(--commerce-dark);
+  background: transparent;
+  border: 0;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    padding 0.25s ease;
+}
+
+.commerce-course-item:hover,
+.commerce-course-card.active .commerce-course-item {
+  color: var(--commerce-teal);
+  padding-left: 7px;
+}
+
+.commerce-course-number {
+  color: rgba(23, 36, 38, 0.5);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.commerce-course-name {
+  color: inherit;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.commerce-course-action {
+  color: var(--commerce-teal);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: right;
+}
+
+/* =========================================
+   INDIVIDUAL COURSE DESCRIPTION
+========================================= */
+
+.commerce-course-description-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.3s ease;
+}
+
+.commerce-course-description-inner {
+  min-height: 0;
+  overflow: hidden;
+
+  padding-left: 47px;
+  padding-right: 8px;
+}
+
+.commerce-course-card.active
+.commerce-course-description-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.commerce-course-card.active
+.commerce-course-description-inner {
+  padding-top: 2px;
+  padding-bottom: 20px;
+}
+
+.commerce-detail-label {
+  display: block;
+
+  color: var(--commerce-teal);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.commerce-course-description-inner h3 {
+  margin: 10px 0;
+
+  color: var(--commerce-dark);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.commerce-course-description-inner p {
+  margin: 0;
+
+  color: rgba(23, 36, 38, 0.76);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* =========================================
+   COURSE PANEL FOOTER
+========================================= */
+
+.commerce-course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 20px;
+  margin-top: 18px;
+
+  border-top: 1px solid rgba(23, 36, 38, 0.15);
+
+  color: rgba(23, 36, 38, 0.55);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .commerce-department-info {
+    width: 76%;
+  }
+
+  .commerce-department-title {
+    font-size: clamp(38px, 5vw, 62px);
+  }
+
+  .commerce-department-description {
+    max-width: 520px;
+    font-size: 13px;
+  }
+
+  .commerce-course-panel {
+    right: 5%;
+    width: 38%;
+    padding: 24px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .commerce-hero {
+    min-height: 620px;
+    touch-action: pan-y;
+  }
+
+  .commerce-department-info {
+    width: 86%;
+  }
+
+  .commerce-section-label {
+    margin-bottom: 12px;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+
+  .commerce-department-title {
+    font-size: clamp(27px, 7vw, 38px);
+    line-height: 1.18;
+  }
+
+  .commerce-department-description {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 10px;
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  /* The introduction moves to the top; the panel is positioned below it. */
+  .commerce-course-panel {
+    top: 45%;
+    right: 5%;
+    bottom: auto;
+    width: 90%;
+    max-height: 48svh;
+    padding: 18px;
+    border-radius: 5px;
+    background: rgba(240, 243, 239, 0.82);
+    -webkit-backdrop-filter: blur(26px) saturate(135%);
+    backdrop-filter: blur(26px) saturate(135%);
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .commerce-course-header {
+    padding-bottom: 14px;
+  }
+
+  .commerce-course-header h2 {
+    font-size: 20px;
+  }
+
+  .commerce-course-item {
+    padding: 12px 0;
+  }
+
+  .commerce-course-description-inner {
+    padding-left: 39px;
+  }
+
+  .commerce-course-card.active
+  .commerce-course-description-inner {
+    padding-bottom: 14px;
+  }
+
+  .commerce-course-description-inner h3 {
+    font-size: 11px;
+  }
+
+  .commerce-course-description-inner p {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .commerce-course-footer {
+    padding-top: 13px;
+    margin-top: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .commerce-hero {
+    min-height: 600px;
+  }
+
+  .commerce-department-info {
+    width: 90%;
+  }
+
+  .commerce-section-label {
+    margin-bottom: 10px;
+    font-size: 8px;
+  }
+
+  .commerce-department-title {
+    font-size: clamp(24px, 6.8vw, 32px);
+    letter-spacing: -0.065em;
+  }
+
+  .commerce-department-description {
+    font-size: 9px;
+    line-height: 1.6;
+    margin-top: 9px;
+  }
+
+  .commerce-course-panel {
+    top: 46%;
+    right: 5%;
+    bottom: auto;
+    width: 90%;
+    max-height: 47svh;
+    padding: 15px;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .commerce-course-header h2 {
+    font-size: 18px;
+  }
+
+  .commerce-course-count {
+    font-size: 21px;
+  }
+
+  .commerce-course-name {
+    font-size: 11px;
+  }
+
+  .commerce-course-item {
+    grid-template-columns: 28px 1fr 18px;
+    gap: 9px;
+    padding: 11px 0;
+  }
+
+  .commerce-course-description-inner {
+    padding-left: 37px;
+  }
+
+  .commerce-course-description-inner h3 {
+    font-size: 10px;
+  }
+
+  .commerce-course-description-inner p {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .commerce-course-item,
+  .commerce-course-description-wrap {
+    transition: none;
+  }
+}

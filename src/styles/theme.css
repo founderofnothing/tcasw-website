@@ -1,0 +1,23 @@
+:root {
+  /* Brand */
+  --tcasw-primary: #114C5A;
+  --tcasw-primary-dark: #0B3540;
+  --tcasw-accent: #FFC801;
+
+  /* Page surfaces */
+  --tcasw-page-bg: #FFFFFF;
+  --tcasw-section-bg: #F7F8F5;
+  --tcasw-card-bg: #F1F4EF;
+
+  /* Typography */
+  --tcasw-heading: #172B36;
+  --tcasw-text: #35464A;
+  --tcasw-muted: #7A898D;
+
+  /* Secondary green */
+  --tcasw-green: #879D78;
+  --tcasw-green-light: #E9EFE5;
+
+  /* Borders */
+  --tcasw-border: #E5E9E5;
+}

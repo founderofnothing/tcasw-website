@@ -1,0 +1,479 @@
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.tcasw-about {
+  --about-teal: #114c5a;
+  --about-yellow: #ffc801;
+  --about-bg: #f4f4f1;
+
+  width: 100%;
+  padding: 95px 6% 110px;
+  overflow: hidden;
+
+  background: var(--about-bg);
+  color: #151a1b;
+}
+
+.tcasw-about-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   CENTRED INTRO
+========================================= */
+
+.tcasw-about-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 850px;
+
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.tcasw-about-intro h2 {
+  margin: 0;
+
+  color: #151a1b;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -1.8px;
+}
+
+.tcasw-about-intro h2 span {
+  color: var(--about-teal);
+}
+
+.tcasw-about-intro > p {
+  max-width: 590px;
+  margin: 20px auto 0;
+
+  color: #747c7d;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* =========================================
+   CONTENT LAYOUT
+========================================= */
+
+.tcasw-about-content-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  width: 100%;
+  gap: clamp(45px, 7vw, 100px);
+}
+
+/* =========================================
+   IMAGE SECTION
+========================================= */
+
+.tcasw-about-gallery {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.tcasw-about-image-main,
+.tcasw-about-image-secondary {
+  position: relative;
+
+  width: 100%;
+  height: 300px;
+
+  overflow: hidden;
+  border-radius: 6px;
+
+  background: #e4e8e6;
+}
+
+/* SECONDARY IMAGE */
+
+.tcasw-about-image-secondary {
+  height: 235px;
+}
+
+/* IMAGE */
+
+.tcasw-about-image-main img,
+.tcasw-about-image-secondary img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  filter: saturate(0.88) contrast(1.02);
+
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease;
+}
+
+/* =========================================
+   SUBTLE TEAL IMAGE TINT
+========================================= */
+
+.tcasw-about-image-main::after,
+.tcasw-about-image-secondary::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 76, 90, 0.22) 0%,
+      rgba(17, 76, 90, 0.08) 45%,
+      rgba(17, 76, 90, 0.18) 100%
+    );
+
+  mix-blend-mode: multiply;
+
+  opacity: 0.85;
+
+  transition: opacity 0.6s ease;
+}
+
+/* SOFT BOTTOM GRADIENT */
+
+.tcasw-about-image-main::before,
+.tcasw-about-image-secondary::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to top,
+    rgba(10, 42, 49, 0.22),
+    transparent 55%
+  );
+
+  opacity: 0.8;
+
+  transition: opacity 0.6s ease;
+}
+
+/* IMAGE HOVER */
+
+.tcasw-about-image-main:hover img,
+.tcasw-about-image-secondary:hover img {
+  transform: scale(1.055);
+  filter: saturate(1) contrast(1.04);
+}
+
+.tcasw-about-image-main:hover::after,
+.tcasw-about-image-secondary:hover::after {
+  opacity: 0.5;
+}
+
+.tcasw-about-image-main:hover::before,
+.tcasw-about-image-secondary:hover::before {
+  opacity: 0.4;
+}
+
+/* =========================================
+   RIGHT FEATURE SECTION
+========================================= */
+
+.tcasw-about-right {
+  width: 100%;
+  min-width: 0;
+}
+
+.tcasw-about-feature-list {
+  width: 100%;
+}
+
+/* =========================================
+   FEATURE CARDS
+========================================= */
+
+.tcasw-about-feature {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 25px;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  min-height: 103px;
+
+  padding: 23px 0;
+
+  border: 0;
+  border-bottom: 1px solid rgba(21, 26, 27, 0.12);
+
+  background: transparent;
+  color: inherit;
+
+  text-align: left;
+
+  transition:
+    padding 0.35s ease,
+    background 0.35s ease;
+}
+
+.tcasw-about-feature:first-child {
+  border-top: 1px solid rgba(21, 26, 27, 0.12);
+}
+
+.tcasw-about-feature:hover {
+  padding-right: 8px;
+  padding-left: 8px;
+
+  background: rgba(17, 76, 90, 0.035);
+}
+
+/* =========================================
+   FEATURE ICON
+========================================= */
+
+.tcasw-about-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 29px;
+  height: 29px;
+
+  border: 1px solid rgba(17, 76, 90, 0.18);
+  border-radius: 50%;
+
+  color: var(--about-teal);
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.tcasw-about-feature:hover .tcasw-about-feature-icon {
+  color: #fff;
+  background: var(--about-teal);
+  border-color: var(--about-teal);
+}
+
+/* =========================================
+   FEATURE CONTENT
+========================================= */
+
+.tcasw-about-feature-content {
+  min-width: 0;
+}
+
+.tcasw-about-feature-content h3 {
+  margin: 0 0 8px;
+
+  color: #151a1b;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: color 0.3s ease;
+}
+
+.tcasw-about-feature:hover .tcasw-about-feature-content h3 {
+  color: var(--about-teal);
+}
+
+.tcasw-about-feature-content p {
+  max-width: 370px;
+  margin: 0;
+
+  color: #747c7d;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FEATURE ARROW
+========================================= */
+
+.tcasw-about-feature-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  color: #151a1b;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-about-feature:hover .tcasw-about-feature-arrow {
+  color: var(--about-teal);
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .tcasw-about {
+    padding: 80px 5% 90px;
+  }
+
+  .tcasw-about-intro {
+    margin-bottom: 60px;
+  }
+
+  .tcasw-about-content-layout {
+    gap: 40px;
+  }
+
+  .tcasw-about-image-main {
+    height: 250px;
+  }
+
+  .tcasw-about-image-secondary {
+    height: 195px;
+  }
+
+  .tcasw-about-feature {
+    min-height: 98px;
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .tcasw-about {
+    padding: 65px 6% 75px;
+  }
+
+  .tcasw-about-intro {
+    margin-bottom: 48px;
+  }
+
+  .tcasw-about-intro h2 {
+    font-size: clamp(29px, 7vw, 43px);
+  }
+
+  .tcasw-about-intro > p {
+    font-size: 10px;
+  }
+
+  .tcasw-about-content-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .tcasw-about-gallery {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .tcasw-about-image-main {
+    height: clamp(190px, 48vw, 280px);
+  }
+
+  .tcasw-about-image-secondary {
+    height: clamp(155px, 38vw, 220px);
+  }
+
+  .tcasw-about-feature {
+    min-height: 95px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+  .tcasw-about {
+    padding: 55px 20px 65px;
+  }
+
+  .tcasw-about-intro {
+    margin-bottom: 40px;
+  }
+
+  .tcasw-about-intro h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .tcasw-about-gallery {
+    gap: 8px;
+  }
+
+  .tcasw-about-image-main {
+    height: 175px;
+  }
+
+  .tcasw-about-image-secondary {
+    height: 140px;
+  }
+
+  .tcasw-about-feature {
+    grid-template-columns: 28px minmax(0, 1fr) 20px;
+    gap: 9px;
+    padding: 18px 0;
+  }
+
+  .tcasw-about-feature-content h3 {
+    font-size: 11px;
+  }
+
+  .tcasw-about-feature-content p {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.tcasw-about-feature:focus-visible {
+  outline: 2px solid var(--about-teal);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcasw-about *,
+  .tcasw-about *::before,
+  .tcasw-about *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,45 @@
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.tcasw-layout {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* =========================================
+   HEADER - OVER HERO
+========================================= */
+
+.tcasw-layout-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.tcasw-layout-main {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  flex: 1;
+  position: relative;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.tcasw-layout-footer {
+  width: 100%;
+  flex-shrink: 0;
+}

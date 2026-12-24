@@ -1,0 +1,1199 @@
+
+/* =========================================
+   TCASW NOTICE BOARD
+========================================= */
+
+.tcasw-notice {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 88px;
+  display: flex;
+  align-items: stretch;
+  background: #114c5a;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.tcasw-notice-label {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 35px 18px 7%;
+  background: #ffc801;
+  color: #114c5a;
+}
+
+.tcasw-notice-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tcasw-notice-label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tcasw-notice-label-text span {
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.tcasw-notice-label-text strong {
+  font-family: "Unbounded", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tcasw-notice-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.tcasw-notice-live span {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #114c5a;
+  animation: tcasw-notice-pulse 1.5s infinite;
+}
+
+@keyframes tcasw-notice-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* The ticker starts only when the notice board enters the viewport. */
+.tcasw-notice-track {
+  animation-play-state: paused;
+}
+
+.tcasw-events-section.notice-visible .tcasw-notice-track {
+  animation-play-state: running;
+}
+
+/* Notice ticker */
+
+.tcasw-notice-track-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 3%,
+    #000 97%,
+    transparent
+  );
+}
+
+.tcasw-notice-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+  animation: tcasw-notice-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.tcasw-notice-track-wrapper:hover .tcasw-notice-track {
+  animation-play-state: paused;
+}
+
+.tcasw-notice-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tcasw-notice-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 25px;
+  white-space: nowrap;
+}
+
+.tcasw-notice-category {
+  color: #ffc801;
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.tcasw-notice-item-title {
+  color: rgba(255, 255, 255, 0.92);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tcasw-notice-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-left: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+}
+
+.tcasw-notice-separator span {
+  width: 4px;
+  height: 4px;
+  background: #ffc801;
+  border-radius: 50%;
+}
+
+@keyframes tcasw-notice-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* All notices link */
+
+.tcasw-notice-view {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 7% 0 30px;
+  background: #0d3d49;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.tcasw-notice-view:hover {
+  background: #ffc801;
+  color: #114c5a;
+}
+
+/* =========================================
+   EVENTS SECTION
+========================================= */
+
+.tcasw-events {
+  width: 100%;
+  padding: 105px 7% 85px;
+  background: #f4f4f1;
+  color: #151a1b;
+  overflow: hidden;
+}
+
+/* Header */
+
+.tcasw-events-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 45px;
+}
+
+.tcasw-events-heading {
+  max-width: 650px;
+}
+
+.tcasw-events-eyebrow {
+  display: block;
+  margin-bottom: 17px;
+  color: #8b9697;
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.tcasw-events-heading h2 {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -2px;
+}
+
+.tcasw-events-heading h2 span {
+  color: #114c5a;
+}
+
+.tcasw-events-heading p {
+  max-width: 470px;
+  margin: 17px 0 0;
+  color: #737b7c;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Controls */
+
+.tcasw-events-controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 5px;
+  flex-shrink: 0;
+}
+
+.tcasw-events-arrow {
+  width: 49px;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.tcasw-events-arrow:hover {
+  transform: translateY(-3px);
+}
+
+.tcasw-events-arrow-light {
+  background: #ffffff;
+  color: #111111;
+}
+
+.tcasw-events-arrow-light:hover {
+  background: #ffc801;
+  color: #114c5a;
+}
+
+.tcasw-events-arrow-dark {
+  background: #114c5a;
+  color: #ffffff;
+}
+
+.tcasw-events-arrow-dark:hover {
+  background: #ffc801;
+  color: #114c5a;
+}
+
+/* Carousel */
+
+.tcasw-events-carousel {
+  width: 100%;
+  overflow: hidden;
+}
+
+.tcasw-events-track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  will-change: transform;
+}
+
+.tcasw-events-track.is-transitioning {
+  transition: transform 850ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.tcasw-events-slide {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+}
+
+/* Event card */
+
+.tcasw-event-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #114c5a;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(20, 35, 38, 0.07);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.tcasw-event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(20, 35, 38, 0.18);
+}
+
+.tcasw-event-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tcasw-event-card:hover .tcasw-event-image {
+  transform: scale(1.07);
+}
+
+.tcasw-event-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 21, 0.2) 0%,
+    rgba(8, 19, 21, 0.08) 30%,
+    rgba(8, 19, 21, 0.45) 60%,
+    rgba(8, 19, 21, 0.92) 100%
+  );
+  transition: background 0.4s ease;
+}
+
+.tcasw-event-card:hover .tcasw-event-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 21, 0.25) 0%,
+    rgba(8, 19, 21, 0.15) 30%,
+    rgba(8, 19, 21, 0.6) 65%,
+    rgba(8, 19, 21, 0.97) 100%
+  );
+}
+
+.tcasw-event-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 25px;
+}
+
+.tcasw-event-card-bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcasw-event-card:hover .tcasw-event-card-bottom,
+.tcasw-event-card:focus-visible .tcasw-event-card-bottom {
+  transform: translateY(-43px);
+}
+
+.tcasw-event-category {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 13px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.15);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+.tcasw-event-card-bottom h3 {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 0 9px;
+  color: #ffffff;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.4px;
+}
+
+.tcasw-event-card-bottom p {
+  width: 100%;
+  max-width: 310px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.tcasw-event-card-action {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease,
+    transform 0.35s ease;
+}
+
+.tcasw-event-card:hover .tcasw-event-card-action,
+.tcasw-event-card:focus-visible .tcasw-event-card-action {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tcasw-event-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-event-card:hover .tcasw-event-action-icon,
+.tcasw-event-card:focus-visible .tcasw-event-action-icon {
+  background: #ffc801;
+  border-color: #ffc801;
+  color: #114c5a;
+  transform: rotate(45deg);
+}
+
+.tcasw-event-card:focus-visible {
+  outline: 3px solid #ffc801;
+  outline-offset: 4px;
+}
+
+/* Footer */
+
+.tcasw-events-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.tcasw-events-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999999;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+}
+
+.tcasw-events-counter strong {
+  color: #114c5a;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tcasw-events-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #114c5a;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  transition: gap 0.3s ease;
+}
+
+.tcasw-events-all:hover {
+  gap: 17px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .tcasw-notice-label {
+    padding-left: 35px;
+  }
+
+  .tcasw-notice-view {
+    padding-right: 30px;
+  }
+
+  .tcasw-events {
+    padding: 85px 5% 75px;
+  }
+
+  .tcasw-events-track {
+    gap: 14px;
+  }
+
+  .tcasw-events-slide {
+    flex-basis: calc((100% - 28px) / 3);
+  }
+
+  .tcasw-event-card {
+    height: 350px;
+  }
+
+  .tcasw-event-card-content {
+    padding: 20px;
+  }
+
+  .tcasw-event-card-bottom h3 {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 760px) {
+  .tcasw-events {
+    padding: 75px 4% 65px;
+  }
+
+  .tcasw-events-header {
+    margin-bottom: 35px;
+  }
+
+  .tcasw-events-slide {
+    flex-basis: calc((100% - 14px) / 2);
+  }
+
+  .tcasw-event-card {
+    height: 350px;
+  }
+
+  .tcasw-event-card-content {
+    padding: 20px;
+  }
+
+  .tcasw-event-card-action {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .tcasw-event-card-bottom {
+    transform: translateY(-43px);
+  }
+}
+
+/* =========================================
+   MOBILE NOTICE BOARD
+   SINGLE HORIZONTAL ROW
+========================================= */
+
+@media (max-width: 600px) {
+  .tcasw-notice {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: 66px;
+    height: 66px;
+    overflow: hidden;
+  }
+
+  /* Fixed title area on the left */
+  .tcasw-notice-label {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 45%;
+    min-width: 145px;
+    gap: 8px;
+    padding: 0 12px;
+    align-items: center;
+  }
+
+  .tcasw-notice-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .tcasw-notice-label-text {
+    gap: 2px;
+  }
+
+  .tcasw-notice-label-text span {
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .tcasw-notice-label-text strong {
+    font-size: 9px;
+    letter-spacing: -0.3px;
+  }
+
+  .tcasw-notice-live {
+    gap: 4px;
+    margin-left: 3px;
+    font-size: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .tcasw-notice-live span {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* Ticker uses all remaining horizontal space */
+  .tcasw-notice-track-wrapper {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 66px;
+    min-height: 66px;
+    background: #0d3d49;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+  }
+
+  .tcasw-notice-track {
+    width: max-content;
+    animation-duration: 38s;
+  }
+
+  .tcasw-notice-item {
+    gap: 9px;
+    padding: 0 14px;
+  }
+
+  .tcasw-notice-category {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .tcasw-notice-item-title {
+    font-size: 10px;
+  }
+
+  .tcasw-notice-separator {
+    width: 15px;
+    height: 15px;
+    margin-left: 3px;
+  }
+
+  /* Hide separate all-notices link to preserve ticker width */
+  .tcasw-notice-view {
+    display: none;
+  }
+
+  /* =====================================
+     MOBILE EVENTS SECTION
+  ===================================== */
+
+  .tcasw-events {
+    padding: 65px 20px 55px;
+  }
+
+  .tcasw-events-header {
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .tcasw-events-heading {
+    max-width: 100%;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tcasw-events-eyebrow {
+    margin-bottom: 12px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .tcasw-events-heading h2 {
+    font-size: clamp(23px, 6.8vw, 33px);
+    line-height: 1.35;
+    letter-spacing: -1px;
+  }
+
+  .tcasw-events-heading p {
+    max-width: 100%;
+    margin-top: 11px;
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .tcasw-events-controls {
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .tcasw-events-arrow {
+    width: 35px;
+    height: 35px;
+  }
+
+  .tcasw-events-arrow svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tcasw-events-track {
+    gap: 14px;
+  }
+
+  .tcasw-events-slide {
+    flex-basis: 100%;
+  }
+
+  .tcasw-event-card {
+    height: 350px;
+    border-radius: 9px;
+  }
+
+  .tcasw-event-card-content {
+    padding: 22px;
+  }
+
+  .tcasw-event-category {
+    margin-bottom: 11px;
+    padding: 7px 10px;
+    font-size: 8px;
+  }
+
+  .tcasw-event-card-bottom h3 {
+    max-width: 100%;
+    font-size: clamp(17px, 5vw, 21px);
+    line-height: 1.45;
+  }
+
+  .tcasw-event-card-bottom p {
+    max-width: 100%;
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .tcasw-event-card-bottom {
+    transform: translateY(-43px);
+  }
+
+  .tcasw-event-card-action {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    bottom: -43px;
+  }
+
+  .tcasw-events-footer {
+    margin-top: 28px;
+    padding-top: 17px;
+  }
+
+  .tcasw-events-counter {
+    font-size: 10px;
+  }
+
+  .tcasw-events-counter strong {
+    font-size: 14px;
+  }
+
+  .tcasw-events-all {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 0.6px;
+  }
+
+  .tcasw-events-all svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .tcasw-notice {
+    height: 60px;
+    min-height: 60px;
+  }
+
+  .tcasw-notice-label {
+    min-width: 125px;
+    max-width: 43%;
+    gap: 6px;
+    padding: 0 9px;
+  }
+
+  .tcasw-notice-label-text strong {
+    font-size: 8px;
+  }
+
+  .tcasw-notice-live {
+    display: none;
+  }
+
+  .tcasw-notice-track-wrapper {
+    height: 60px;
+    min-height: 60px;
+  }
+
+  .tcasw-notice-item {
+    gap: 7px;
+    padding: 0 11px;
+  }
+
+  .tcasw-notice-category {
+    font-size: 7px;
+  }
+
+  .tcasw-notice-item-title {
+    font-size: 9px;
+  }
+
+  .tcasw-events {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .tcasw-events-header {
+    align-items: flex-start;
+  }
+
+  .tcasw-events-controls {
+    padding-top: 25px;
+  }
+
+  .tcasw-events-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tcasw-event-card {
+    height: 330px;
+  }
+
+  .tcasw-event-card-content {
+    padding: 18px;
+  }
+
+  .tcasw-events-all {
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .tcasw-events-track,
+  .tcasw-event-card,
+  .tcasw-event-image,
+  .tcasw-event-card-bottom,
+  .tcasw-event-card-action,
+  .tcasw-event-action-icon,
+  .tcasw-events-arrow {
+    transition: none !important;
+  }
+
+  .tcasw-notice-track {
+    animation: none;
+  }
+
+  .tcasw-notice-live span {
+    animation: none;
+  }
+}
+
+
+/* =========================================
+   EVENTS SCROLL ENTRANCE ANIMATION
+========================================= */
+
+/* -----------------------------------------
+   NOTICE BOARD CONTENT
+   The notice board background stays visible.
+   Its inner text fades in on scroll.
+----------------------------------------- */
+
+.tcasw-notice-label-text,
+.tcasw-notice-icon,
+.tcasw-notice-live,
+.tcasw-notice-track-wrapper,
+.tcasw-notice-view {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 750ms ease,
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcasw-events-section.notice-visible .tcasw-notice-label-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 100ms;
+}
+
+.tcasw-events-section.notice-visible .tcasw-notice-icon {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 160ms;
+}
+
+.tcasw-events-section.notice-visible .tcasw-notice-live {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 220ms;
+}
+
+.tcasw-events-section.notice-visible .tcasw-notice-track-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 280ms;
+}
+
+.tcasw-events-section.notice-visible .tcasw-notice-view {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 340ms;
+}
+
+/* -----------------------------------------
+   EVENTS HEADER
+----------------------------------------- */
+
+.tcasw-events-heading,
+.tcasw-events-controls {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 850ms ease,
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcasw-events-section.cards-visible .tcasw-events-heading {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 250ms;
+}
+
+.tcasw-events-section.cards-visible .tcasw-events-controls {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 450ms;
+}
+
+/* -----------------------------------------
+   EVENT CARDS
+   Left -> Middle -> Right
+----------------------------------------- */
+
+.tcasw-events-slide {
+  opacity: 0;
+  transform: translate3d(0, 55px, 0) scale(0.975);
+  filter: blur(3px);
+
+  transition:
+    opacity 850ms ease,
+    transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 850ms ease;
+  transition-delay: var(--card-delay, 0ms);
+}
+
+/* First card */
+
+.tcasw-events-section.cards-visible
+.tcasw-events-slide:nth-child(1) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Second card */
+
+.tcasw-events-section.cards-visible
+.tcasw-events-slide:nth-child(2) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Third card */
+
+.tcasw-events-section.cards-visible
+.tcasw-events-slide:nth-child(3) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Remaining carousel cards should also be visible
+   after the initial entrance, so sliding works normally. */
+
+.tcasw-events-section.cards-visible
+.tcasw-events-slide:nth-child(n + 4) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* -----------------------------------------
+   FRAME SHADOW
+   Shadow grows as each card settles.
+----------------------------------------- */
+
+.tcasw-event-card {
+  box-shadow:
+    0 3px 10px rgba(20, 35, 38, 0.025);
+  transition:
+    transform 450ms ease,
+    box-shadow 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcasw-events-section.cards-visible
+.tcasw-events-slide:nth-child(1)
+.tcasw-event-card {
+  box-shadow:
+    0 12px 28px rgba(20, 35, 38, 0.09),
+    0 3px 8px rgba(20, 35, 38, 0.04);
+  transition-delay: 350ms;
+}
+
+.tcasw-events-section.cards-visible
+.tcasw-events-slide:nth-child(2)
+.tcasw-event-card {
+  box-shadow:
+    0 12px 28px rgba(20, 35, 38, 0.09),
+    0 3px 8px rgba(20, 35, 38, 0.04);
+  transition-delay: 530ms;
+}
+
+.tcasw-events-section.cards-visible
+.tcasw-events-slide:nth-child(3)
+.tcasw-event-card {
+  box-shadow:
+    0 12px 28px rgba(20, 35, 38, 0.09),
+    0 3px 8px rgba(20, 35, 38, 0.04);
+  transition-delay: 710ms;
+}
+
+/* Keep the original hover shadow behaviour */
+
+.tcasw-event-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 40px rgba(20, 35, 38, 0.18);
+}
+
+/* -----------------------------------------
+   TABLET
+----------------------------------------- */
+
+@media (max-width: 760px) {
+  .tcasw-events-slide {
+    transform: translate3d(0, 40px, 0) scale(0.98);
+  }
+}
+
+/* -----------------------------------------
+   REDUCED MOTION
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tcasw-notice-label-text,
+  .tcasw-notice-icon,
+  .tcasw-notice-live,
+  .tcasw-notice-track-wrapper,
+  .tcasw-notice-view,
+  .tcasw-events-heading,
+  .tcasw-events-controls,
+  .tcasw-events-slide,
+  .tcasw-event-card {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   REPLAY CARD ANIMATION ON EVERY ENTRY
+========================================= */
+
+.tcasw-events-section:not(.cards-visible) .tcasw-events-slide,
+.tcasw-events-section:not(.cards-visible) .tcasw-events-heading,
+.tcasw-events-section:not(.cards-visible) .tcasw-events-controls {
+  transition-delay: 0ms;
+}
+
+.tcasw-events-section:not(.cards-visible) .tcasw-event-card {
+  transition-delay: 0ms;
+}

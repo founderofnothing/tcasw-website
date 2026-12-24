@@ -1,0 +1,972 @@
+
+/* =========================================
+   TCASW — OUR CAMPUS
+========================================= */
+
+.ourcampus_container {
+  --campus-primary: #114c5a;
+  --campus-primary-dark: #0b3540;
+  --campus-accent: #ffc801;
+  --campus-white: #ffffff;
+  --campus-dark: #172b36;
+  --campus-muted: #7a898d;
+  --campus-light: #f0f3ef;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  padding: 105px 5vw 85px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: var(--campus-dark);
+  overflow: visible;
+}
+
+.ourcampus_layout_container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.ourcampus_section_header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 45px;
+  margin-bottom: 34px;
+}
+
+.ourcampus_section_heading_group {
+  max-width: 760px;
+}
+
+.ourcampus_eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--campus-primary);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+.ourcampus_section_title {
+  margin: 0;
+  color: var(--campus-dark);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(28px, 3.2vw, 45px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -1.5px;
+}
+
+.ourcampus_section_title span {
+  color: var(--campus-primary);
+}
+
+.ourcampus_section_description {
+  max-width: 390px;
+  margin: 0 0 5px;
+  color: var(--campus-muted);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  line-height: 1.95;
+}
+
+/* =========================================
+   BENTO GRID
+========================================= */
+
+.ourcampus_bento_grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 100%;
+  height: clamp(560px, 48vw, 690px);
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.08fr)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 16px;
+  min-width: 0;
+  will-change: transform, opacity;
+}
+
+/* =========================================
+   CARD POSITIONS
+========================================= */
+
+.ourcampus_card_experiences {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ourcampus_video_two {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.ourcampus_video_one {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.ourcampus_image_card {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.ourcampus_card_academic {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* =========================================
+   COMMON CARD
+========================================= */
+
+.ourcampus_bento_card {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 17px;
+  box-sizing: border-box;
+  background: var(--campus-light);
+  transform-origin: top left;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   CARD NUMBER
+========================================= */
+
+.ourcampus_card_number {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  z-index: 4;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* =========================================
+   EXPERIENCE CARD
+========================================= */
+
+.ourcampus_experience_card {
+  background: var(--campus-accent);
+  color: var(--campus-primary-dark);
+}
+
+.ourcampus_experience_card .ourcampus_card_number {
+  color: rgba(11, 53, 64, 0.65);
+}
+
+.ourcampus_experience_card .ourcampus_card_content {
+  color: var(--campus-primary-dark);
+}
+
+.ourcampus_experience_card .ourcampus_card_content p {
+  color: rgba(11, 53, 64, 0.82);
+}
+
+/* =========================================
+   ACADEMIC CARD
+========================================= */
+
+.ourcampus_academic_card {
+  background: var(--campus-primary);
+  color: var(--campus-white);
+}
+
+.ourcampus_academic_card .ourcampus_card_number {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ourcampus_academic_card .ourcampus_card_content {
+  color: var(--campus-white);
+}
+
+.ourcampus_academic_card .ourcampus_card_content p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* =========================================
+   WATERMARK
+========================================= */
+
+.ourcampus_card_decoration {
+  position: absolute;
+  right: -15px;
+  top: -55px;
+  z-index: 0;
+  color: rgba(11, 53, 64, 0.07);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(150px, 17vw, 260px);
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.ourcampus_academic_card .ourcampus_card_decoration {
+  color: rgba(255, 255, 255, 0.055);
+}
+
+/* =========================================
+   IMAGE AND VIDEO
+========================================= */
+
+.ourcampus_card_video,
+.ourcampus_bento_card > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ourcampus_card_video {
+  z-index: 0;
+}
+
+/* =========================================
+   MEDIA TINT
+========================================= */
+
+.ourcampus_media_overlay,
+.ourcampus_image_overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ourcampus_media_overlay {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(5, 30, 36, 0.76) 0%,
+      rgba(5, 30, 36, 0.35) 48%,
+      rgba(5, 30, 36, 0.16) 100%
+    ),
+    rgba(17, 76, 90, 0.17);
+}
+
+.ourcampus_image_overlay {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(5, 30, 36, 0.72) 0%,
+      rgba(5, 30, 36, 0.28) 55%,
+      rgba(5, 30, 36, 0.08) 100%
+    ),
+    rgba(17, 76, 90, 0.20);
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.ourcampus_card_content {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 25px;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  max-width: 480px;
+  min-width: 0;
+
+  pointer-events: none;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ourcampus_card_content h3 {
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(14px, 1.25vw, 19px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.5px;
+  overflow-wrap: break-word;
+}
+
+.ourcampus_card_content p {
+  max-width: 390px;
+  margin: 11px 0 0;
+  color: inherit;
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* =========================================
+   MEDIA CARD TEXT — WHITE
+========================================= */
+
+.ourcampus_video_one .ourcampus_card_content,
+.ourcampus_video_two .ourcampus_card_content,
+.ourcampus_image_card .ourcampus_card_content {
+  color: #ffffff;
+}
+
+.ourcampus_video_one .ourcampus_card_content h3,
+.ourcampus_video_two .ourcampus_card_content h3,
+.ourcampus_image_card .ourcampus_card_content h3 {
+  color: #ffffff;
+}
+
+.ourcampus_video_one .ourcampus_card_content p,
+.ourcampus_video_two .ourcampus_card_content p,
+.ourcampus_image_card .ourcampus_card_content p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ourcampus_video_one .ourcampus_card_number,
+.ourcampus_video_two .ourcampus_card_number,
+.ourcampus_image_card .ourcampus_card_number {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* =========================================
+   CENTRE VIDEO CONTENT
+========================================= */
+
+.ourcampus_video_one .ourcampus_card_content {
+  left: 30px;
+  right: 30px;
+  bottom: 32px;
+  max-width: 550px;
+}
+
+.ourcampus_video_one .ourcampus_card_content h3 {
+  font-size: clamp(20px, 2vw, 30px);
+  line-height: 1.5;
+}
+
+.ourcampus_video_one .ourcampus_card_content p {
+  max-width: 430px;
+  font-size: 10px;
+}
+
+/* =========================================
+   FULLSCREEN STAGE + BACKGROUND BLUR
+========================================= */
+
+.ourcampus_fullscreen_stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+
+  z-index: 50;
+  overflow: hidden;
+
+  visibility: visible;
+  opacity: 1;
+  pointer-events: none;
+
+  background: rgba(5, 20, 24, 0);
+
+  /*
+    The stage itself blurs the page behind it.
+    Its cloned cards remain sharp because they
+    are children of this stage.
+  */
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+
+  will-change: backdrop-filter, background-color;
+}
+
+/* =========================================
+   FULLSCREEN CARDS
+========================================= */
+
+.ourcampus_fullscreen_stage .ourcampus_stage_card {
+  position: absolute;
+  display: block;
+
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+
+  overflow: hidden;
+  box-sizing: border-box;
+  transform-origin: top left;
+
+  will-change:
+    left,
+    top,
+    width,
+    height,
+    border-radius;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   FULLSCREEN MEDIA
+========================================= */
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_video,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card > img {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   FULLSCREEN OVERLAYS
+========================================= */
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_media_overlay,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_image_overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* =========================================
+   FULLSCREEN TEXT
+========================================= */
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_content {
+  position: absolute;
+
+  left: clamp(28px, 7vw, 110px);
+  right: clamp(28px, 7vw, 110px);
+  bottom: clamp(45px, 10vh, 120px);
+
+  max-width: 850px;
+  z-index: 3;
+
+  will-change: transform, opacity;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_content h3 {
+  max-width: 900px;
+  font-size: clamp(28px, 4.2vw, 64px);
+  line-height: 1.35;
+  letter-spacing: -1.5px;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_content p {
+  max-width: 620px;
+  margin-top: 22px;
+  font-size: clamp(12px, 1.05vw, 16px);
+  line-height: 1.9;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_number {
+  top: 45px;
+  left: clamp(28px, 7vw, 110px);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   FULLSCREEN MEDIA TEXT
+========================================= */
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_video_one
+.ourcampus_card_content,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_video_two
+.ourcampus_card_content,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_image_card
+.ourcampus_card_content {
+  color: #ffffff;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_video_one
+.ourcampus_card_content h3,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_video_two
+.ourcampus_card_content h3,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_image_card
+.ourcampus_card_content h3 {
+  color: #ffffff;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_video_one
+.ourcampus_card_content p,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_video_two
+.ourcampus_card_content p,
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_image_card
+.ourcampus_card_content p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* =========================================
+   FULLSCREEN SOLID CARDS
+========================================= */
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_experience_card
+.ourcampus_card_content {
+  color: var(--campus-primary-dark);
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_experience_card
+.ourcampus_card_content p {
+  color: rgba(11, 53, 64, 0.82);
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_academic_card
+.ourcampus_card_content {
+  color: #ffffff;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card.ourcampus_academic_card
+.ourcampus_card_content p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* =========================================
+   FULLSCREEN WATERMARK
+========================================= */
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_decoration {
+  position: absolute;
+  right: -5%;
+  top: -12%;
+  z-index: 0;
+
+  font-size: clamp(260px, 42vw, 650px);
+  line-height: 1;
+
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1500px) {
+  .ourcampus_container {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+
+  .ourcampus_bento_grid {
+    height: min(68vh, 760px);
+    gap: 19px;
+  }
+
+  .ourcampus_bento_card {
+    border-radius: 20px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 899px) {
+  .ourcampus_container {
+    min-height: 100vh;
+    padding: 80px 5% 65px;
+    overflow: visible;
+  }
+
+  .ourcampus_section_header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    margin-bottom: 28px;
+  }
+
+  .ourcampus_section_title {
+    font-size: clamp(25px, 4.5vw, 38px);
+  }
+
+  .ourcampus_section_description {
+    max-width: 540px;
+    font-size: 10px;
+  }
+
+  .ourcampus_bento_grid {
+    height: auto;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-rows:
+      minmax(210px, auto)
+      minmax(250px, auto)
+      minmax(210px, auto);
+
+    gap: 13px;
+  }
+
+  .ourcampus_card_experiences {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ourcampus_video_two {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ourcampus_video_one {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .ourcampus_image_card {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .ourcampus_card_academic {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .ourcampus_bento_card {
+    min-height: 220px;
+    border-radius: 15px;
+  }
+
+  .ourcampus_video_one {
+    min-height: 340px;
+  }
+
+  .ourcampus_card_content {
+    left: 19px;
+    right: 19px;
+    bottom: 21px;
+  }
+
+  .ourcampus_video_one .ourcampus_card_content {
+    left: 25px;
+    right: 25px;
+    bottom: 26px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ourcampus_container {
+    padding: 60px 18px 55px;
+  }
+
+  .ourcampus_section_header {
+    gap: 13px;
+    margin-bottom: 23px;
+  }
+
+  .ourcampus_eyebrow {
+    margin-bottom: 10px;
+    font-size: 9px;
+  }
+
+  .ourcampus_section_title {
+    font-size: clamp(23px, 7vw, 32px);
+    line-height: 1.45;
+    letter-spacing: -1px;
+  }
+
+  .ourcampus_section_description {
+    font-size: 9px;
+    line-height: 1.85;
+  }
+
+  .ourcampus_bento_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-rows:
+      minmax(190px, auto)
+      minmax(230px, auto)
+      minmax(190px, auto);
+
+    gap: 9px;
+  }
+
+  .ourcampus_bento_card {
+    min-height: 190px;
+    border-radius: 12px;
+  }
+
+  .ourcampus_video_one {
+    min-height: 250px;
+  }
+
+  .ourcampus_card_number {
+    top: 14px;
+    left: 14px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .ourcampus_card_content {
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+  }
+
+  .ourcampus_card_content h3 {
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: -0.2px;
+  }
+
+  /*
+    Mobile Bento view:
+    show the card title only.
+    The cloned fullscreen card gets its
+    description back in the rules below.
+  */
+  .ourcampus_bento_grid
+  .ourcampus_card_content p {
+    display: none;
+  }
+
+  .ourcampus_video_one .ourcampus_card_content {
+    left: 18px;
+    right: 18px;
+    bottom: 20px;
+  }
+
+  .ourcampus_video_one .ourcampus_card_content h3 {
+    font-size: 18px;
+  }
+
+  .ourcampus_card_decoration {
+    font-size: 145px;
+    top: -25px;
+    right: -10px;
+  }
+
+  /* Fullscreen mobile card content */
+
+  .ourcampus_fullscreen_stage
+  .ourcampus_stage_card
+  .ourcampus_card_content {
+    left: 25px;
+    right: 25px;
+    bottom: 55px;
+    max-width: none;
+  }
+
+  .ourcampus_fullscreen_stage
+  .ourcampus_stage_card
+  .ourcampus_card_content h3 {
+    font-size: clamp(27px, 8vw, 43px);
+    line-height: 1.4;
+    letter-spacing: -0.8px;
+  }
+
+  /*
+    Override the normal mobile grid rule.
+    Fullscreen clones show both title and body.
+  */
+  .ourcampus_fullscreen_stage
+  .ourcampus_stage_card
+  .ourcampus_card_content p {
+    display: block;
+    max-width: 100%;
+    margin-top: 15px;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .ourcampus_fullscreen_stage
+  .ourcampus_stage_card
+  .ourcampus_card_number {
+    top: 25px;
+    left: 25px;
+    font-size: 8px;
+  }
+
+  .ourcampus_fullscreen_stage
+  .ourcampus_stage_card
+  .ourcampus_card_decoration {
+    font-size: clamp(210px, 65vw, 360px);
+    right: -8%;
+    top: -5%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .ourcampus_container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .ourcampus_bento_grid {
+    gap: 8px;
+  }
+
+  .ourcampus_bento_card {
+    min-height: 175px;
+  }
+
+  .ourcampus_video_one {
+    min-height: 225px;
+  }
+
+  .ourcampus_card_content h3 {
+    font-size: 10px;
+  }
+
+  .ourcampus_fullscreen_stage
+  .ourcampus_stage_card
+  .ourcampus_card_content {
+    left: 20px;
+    right: 20px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ourcampus_fullscreen_stage {
+    display: none;
+  }
+
+  .ourcampus_bento_grid {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   FULLSCREEN SEQUENTIAL TEXT REVEAL
+   GSAP controls each heading and paragraph
+   chunk independently when a card reaches
+   its fullscreen position.
+========================================= */
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_content h3,
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_content .ourcampus_text_chunk {
+  will-change: transform, opacity;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_content .ourcampus_text_chunk {
+  display: block;
+}
+
+.ourcampus_fullscreen_stage
+.ourcampus_stage_card
+.ourcampus_card_content .ourcampus_text_chunk + .ourcampus_text_chunk {
+  margin-top: 0.72em;
+}
+
+/* Keep chunk spacing comfortable on smaller screens. */
+@media (max-width: 600px) {
+  .ourcampus_fullscreen_stage
+  .ourcampus_stage_card
+  .ourcampus_card_content .ourcampus_text_chunk + .ourcampus_text_chunk {
+    margin-top: 0.85em;
+  }
+}

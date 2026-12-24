@@ -1,0 +1,685 @@
+
+/* =========================================
+   HISTORY PAGE
+========================================= */
+
+.history-page {
+  --history-teal: #114c5a;
+  --history-dark: #172426;
+  --history-muted: #707b7c;
+  --history-light: #f0f3ef;
+  --history-accent: #ffc801;
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: var(--history-light);
+  color: var(--history-dark);
+}
+
+/* =========================================
+   PINNED HERO
+========================================= */
+
+.history-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--history-dark);
+}
+
+/* =========================================
+   VIDEO BACKGROUND
+========================================= */
+
+.history-video-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.history-background-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.history-video-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(23, 36, 38, 0.72) 0%,
+      rgba(23, 36, 38, 0.35) 55%,
+      rgba(23, 36, 38, 0.2) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(23, 36, 38, 0.5) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+}
+
+/* Very light black tint when programme panel appears */
+
+.history-programme-video-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   TEXT REVEAL OVERLAY
+========================================= */
+
+.history-reveal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* =========================================
+   DEPARTMENT INTRODUCTION
+========================================= */
+
+.history-department-info {
+  position: absolute;
+  z-index: 4;
+  top: 46%;
+  left: 50%;
+  width: 76%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  color: var(--history-light);
+
+  transform: none;
+  will-change: left, width, transform;
+}
+
+.history-section-label {
+  display: block;
+  margin-bottom: 22px;
+
+  color: var(--history-accent);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.history-department-title {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  color: var(--history-light);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(42px, 5.5vw, 82px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.075em;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+.history-department-title .history-title-line {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.history-department-title .history-title-prefix {
+  color: var(--history-light);
+}
+
+.history-department-title .history-title-highlight {
+  color: var(--history-accent);
+}
+
+.history-department-description {
+  width: 100%;
+  max-width: 620px;
+  margin: 26px auto 0;
+
+  color: rgba(240, 243, 239, 0.86);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FROSTED PROGRAMME PANEL
+========================================= */
+
+.history-course-panel {
+  position: absolute;
+  z-index: 5;
+
+  top: 50%;
+  right: 7%;
+
+  width: min(410px, 36%);
+  max-height: calc(100svh - 70px);
+
+  padding: 30px;
+
+  color: var(--history-dark);
+
+  /* Frosted glass appearance */
+  background: rgba(240, 243, 239, 0.76);
+
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 5px;
+
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+  backdrop-filter: blur(28px) saturate(135%);
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.16),
+    0 5px 20px rgba(17, 76, 90, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  /* GSAP controls vertical positioning */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 36, 38, 0.28) transparent;
+
+  will-change: transform, opacity;
+}
+
+.history-course-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-course-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.history-course-panel::-webkit-scrollbar-thumb {
+  background: rgba(23, 36, 38, 0.28);
+  border-radius: 10px;
+}
+
+/* =========================================
+   COURSE PANEL HEADER
+========================================= */
+
+.history-course-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid rgba(23, 36, 38, 0.16);
+}
+
+.history-course-eyebrow {
+  display: block;
+
+  color: var(--history-teal);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.history-course-header h2 {
+  margin: 9px 0 0;
+
+  color: var(--history-dark);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.history-course-count {
+  color: rgba(23, 36, 38, 0.38);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+/* =========================================
+   COURSE LIST
+========================================= */
+
+.history-course-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-course-card {
+  width: 100%;
+  border-bottom: 1px solid rgba(23, 36, 38, 0.14);
+}
+
+.history-course-item {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 35px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+
+  padding: 17px 0;
+
+  color: var(--history-dark);
+  background: transparent;
+  border: 0;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    padding 0.25s ease;
+}
+
+.history-course-item:hover,
+.history-course-card.active .history-course-item {
+  color: var(--history-teal);
+  padding-left: 7px;
+}
+
+.history-course-number {
+  color: rgba(23, 36, 38, 0.5);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.history-course-name {
+  color: inherit;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.history-course-action {
+  color: var(--history-teal);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: right;
+}
+
+/* =========================================
+   INDIVIDUAL COURSE DESCRIPTION
+========================================= */
+
+.history-course-description-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.3s ease;
+}
+
+.history-course-description-inner {
+  min-height: 0;
+  overflow: hidden;
+
+  padding-left: 47px;
+  padding-right: 8px;
+}
+
+.history-course-card.active
+.history-course-description-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.history-course-card.active
+.history-course-description-inner {
+  padding-top: 2px;
+  padding-bottom: 20px;
+}
+
+.history-detail-label {
+  display: block;
+
+  color: var(--history-teal);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.history-course-description-inner h3 {
+  margin: 10px 0;
+
+  color: var(--history-dark);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.history-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin: 0 0 12px;
+  color: rgba(23, 36, 38, 0.72);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.history-course-meta strong {
+  color: var(--history-teal);
+  font-weight: 700;
+}
+
+.history-course-description-inner p {
+  margin: 0;
+
+  color: rgba(23, 36, 38, 0.76);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* =========================================
+   COURSE PANEL FOOTER
+========================================= */
+
+.history-course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 20px;
+  margin-top: 18px;
+
+  border-top: 1px solid rgba(23, 36, 38, 0.15);
+
+  color: rgba(23, 36, 38, 0.55);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .history-department-info {
+    width: 76%;
+  }
+
+  .history-department-title {
+    font-size: clamp(38px, 5vw, 62px);
+  }
+
+  .history-department-description {
+    max-width: 520px;
+    font-size: 13px;
+  }
+
+  .history-course-panel {
+    right: 5%;
+    width: 38%;
+    padding: 24px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .history-hero {
+    min-height: 620px;
+    touch-action: pan-y;
+  }
+
+  .history-department-info {
+    width: 86%;
+  }
+
+  .history-section-label {
+    margin-bottom: 12px;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+
+  .history-department-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    font-size: clamp(23px, 6.2vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.06em;
+    text-align: left;
+  }
+
+  .history-department-title .history-title-line {
+    display: block;
+    width: 100%;
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .history-department-description {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 10px;
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  /* The introduction moves to the top; the panel is positioned below it. */
+  .history-course-panel {
+    top: 45%;
+    right: 5%;
+    bottom: auto;
+    width: 90%;
+    max-height: 48svh;
+    padding: 18px;
+    border-radius: 5px;
+    background: rgba(240, 243, 239, 0.82);
+    -webkit-backdrop-filter: blur(26px) saturate(135%);
+    backdrop-filter: blur(26px) saturate(135%);
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .history-course-header {
+    padding-bottom: 14px;
+  }
+
+  .history-course-header h2 {
+    font-size: 20px;
+  }
+
+  .history-course-item {
+    padding: 12px 0;
+  }
+
+  .history-course-description-inner {
+    padding-left: 39px;
+  }
+
+  .history-course-card.active
+  .history-course-description-inner {
+    padding-bottom: 14px;
+  }
+
+  .history-course-description-inner h3 {
+    font-size: 11px;
+  }
+
+  .history-course-meta { font-size: 9px; }
+
+.history-course-description-inner p {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .history-course-footer {
+    padding-top: 13px;
+    margin-top: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .history-hero {
+    min-height: 600px;
+  }
+
+  .history-department-info {
+    width: 90%;
+  }
+
+  .history-section-label {
+    margin-bottom: 10px;
+    font-size: 8px;
+  }
+
+  .history-department-title {
+    font-size: clamp(24px, 6.8vw, 32px);
+    letter-spacing: -0.065em;
+  }
+
+  .history-department-description {
+    font-size: 9px;
+    line-height: 1.6;
+    margin-top: 9px;
+  }
+
+  .history-course-panel {
+    top: 46%;
+    right: 5%;
+    bottom: auto;
+    width: 90%;
+    max-height: 47svh;
+    padding: 15px;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .history-course-header h2 {
+    font-size: 18px;
+  }
+
+  .history-course-count {
+    font-size: 21px;
+  }
+
+  .history-course-name {
+    font-size: 11px;
+  }
+
+  .history-course-item {
+    grid-template-columns: 28px 1fr 18px;
+    gap: 9px;
+    padding: 11px 0;
+  }
+
+  .history-course-description-inner {
+    padding-left: 37px;
+  }
+
+  .history-course-description-inner h3 {
+    font-size: 10px;
+  }
+
+  .history-course-meta { font-size: 9px; }
+
+.history-course-description-inner p {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .history-course-item,
+  .history-course-description-wrap {
+    transition: none;
+  }
+}
+
+/* =========================================
+   TITLE CASE DEPARTMENT REVEAL
+========================================= */
+
+.history-reveal-overlay text {
+  font-family: "Unbounded", sans-serif;
+  text-transform: capitalize;
+}
+
+.history-reveal-overlay tspan {
+  font-family: "Unbounded", sans-serif;
+  text-transform: capitalize;
+}
+
+.history-course-header{
+    text-transform:capitalize;
+}

@@ -1,0 +1,380 @@
+/* =========================================
+   EDUCATION SECTION
+   GSAP entrance + OurCampus colour theme
+========================================= */
+
+.tcasw-education-section {
+  --education-teal: #114c5a;
+  --education-dark: #172426;
+  --education-muted: #707b7c;
+  --education-light: #f0f3ef;
+  --education-accent: #ffc801;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(76px, 9vw, 132px) 5.5%;
+  color: var(--education-dark);
+  background: var(--education-light);
+}
+
+.tcasw-education-inner {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  transform-origin: center center;
+  will-change: transform, clip-path;
+}
+
+.tcasw-education-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.75fr);
+  align-items: end;
+  column-gap: 7%;
+  row-gap: 20px;
+  margin-bottom: clamp(34px, 5vw, 64px);
+}
+
+.tcasw-education-eyebrow {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--education-teal);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.tcasw-education-eyebrow::before {
+  width: 28px;
+  height: 2px;
+  content: "";
+  background: var(--education-accent);
+}
+
+.tcasw-education-heading h2 {
+  margin: 0;
+  color: var(--education-dark);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(34px, 5.1vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.12;
+}
+
+.tcasw-education-heading h2 span {
+  color: var(--education-teal);
+}
+
+.tcasw-education-heading > p {
+  max-width: 490px;
+  margin: 0 0 5px auto;
+  color: #596667;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 400;
+  line-height: 1.95;
+}
+
+.tcasw-education-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(14px, 2vw, 26px);
+  align-items: stretch;
+}
+
+.tcasw-education-card {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(360px, 39vw, 520px);
+  overflow: hidden;
+  border-radius: 12px;
+  will-change: transform, opacity;
+}
+
+.tcasw-education-copy-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(25px, 3.2vw, 46px);
+  color: #fff;
+  background: var(--education-teal);
+  isolation: isolate;
+}
+
+.tcasw-education-card-top {
+  position: relative;
+  z-index: 1;
+  min-height: 10px;
+}
+
+.tcasw-education-copy-content {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  padding: 48px 0 12px;
+}
+
+.tcasw-education-copy-content h3 {
+  max-width: 440px;
+  margin: 0 0 20px;
+  color: #fff;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(23px, 2.6vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.35;
+}
+
+.tcasw-education-copy-content p {
+  max-width: 440px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(12px, 0.95vw, 14px);
+  line-height: 1.9;
+}
+
+.tcasw-education-card-watermark {
+  position: absolute;
+  right: -15px;
+  bottom: -76px;
+  z-index: 0;
+  color: rgba(255, 255, 255, 0.055);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(150px, 22vw, 300px);
+  font-weight: 700;
+  letter-spacing: -0.12em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tcasw-education-image-card {
+  min-height: clamp(360px, 39vw, 520px);
+  border-radius: 12px;
+  background: #273536;
+}
+
+.tcasw-education-image-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tcasw-education-image-card:hover > img {
+  transform: scale(1.045);
+}
+
+.tcasw-education-image-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 21, 23, 0.3) 0%, transparent 35%),
+    linear-gradient(
+      0deg,
+      rgba(8, 21, 23, 0.88) 0%,
+      rgba(8, 21, 23, 0.22) 66%,
+      transparent 100%
+    );
+}
+
+.tcasw-education-image-caption {
+  position: absolute;
+  right: clamp(25px, 3.2vw, 46px);
+  bottom: clamp(28px, 3.5vw, 48px);
+  left: clamp(25px, 3.2vw, 46px);
+  max-width: 560px;
+}
+
+.tcasw-education-image-tag {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 7px 11px;
+  border-radius: 2px;
+  color: var(--education-dark);
+  background: var(--education-accent);
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tcasw-education-image-caption h3 {
+  max-width: 510px;
+  margin: 0;
+  color: #fff;
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(23px, 3vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+}
+
+.tcasw-education-image-caption p {
+  max-width: 420px;
+  margin: 13px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.tcasw-education-image-arrow {
+  position: absolute;
+  top: 50%;
+  right: 25px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: #fff;
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.tcasw-education-image-card:hover .tcasw-education-image-arrow {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .tcasw-education-section {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .tcasw-education-heading {
+    grid-template-columns: 1fr 0.8fr;
+    column-gap: 35px;
+  }
+
+  .tcasw-education-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tcasw-education-card {
+    min-height: 390px;
+  }
+
+  .tcasw-education-copy-card {
+    padding: 26px;
+  }
+
+  .tcasw-education-copy-content h3 {
+    font-size: clamp(21px, 3vw, 29px);
+  }
+
+  .tcasw-education-image-caption h3 {
+    font-size: clamp(22px, 3.2vw, 30px);
+  }
+
+  .tcasw-education-image-arrow {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .tcasw-education-section {
+    padding: 76px 18px 82px;
+  }
+
+  .tcasw-education-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    margin-bottom: 30px;
+  }
+
+  .tcasw-education-eyebrow {
+    font-size: 9px;
+  }
+
+  .tcasw-education-heading h2 {
+    font-size: clamp(34px, 10vw, 48px);
+    line-height: 1.16;
+  }
+
+  .tcasw-education-heading > p {
+    max-width: 100%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .tcasw-education-cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tcasw-education-card,
+  .tcasw-education-image-card {
+    min-height: 390px;
+    border-radius: 12px;
+  }
+
+  .tcasw-education-copy-card {
+    min-height: 370px;
+    padding: 25px 23px;
+  }
+
+  .tcasw-education-copy-content {
+    padding: 48px 0 4px;
+  }
+
+  .tcasw-education-copy-content h3 {
+    max-width: 340px;
+    margin-bottom: 15px;
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.35;
+  }
+
+  .tcasw-education-copy-content p {
+    font-size: 11px;
+    line-height: 1.85;
+  }
+
+  .tcasw-education-card-watermark {
+    right: -8px;
+    bottom: -35px;
+    font-size: 175px;
+  }
+
+  .tcasw-education-image-card {
+    min-height: 430px;
+  }
+
+  .tcasw-education-image-caption {
+    right: 23px;
+    bottom: 27px;
+    left: 23px;
+  }
+
+  .tcasw-education-image-caption h3 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .tcasw-education-image-caption p {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcasw-education-image-card > img,
+  .tcasw-education-image-arrow {
+    transition: none;
+  }
+}

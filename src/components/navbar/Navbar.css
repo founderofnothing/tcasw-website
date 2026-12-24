@@ -1,0 +1,2519 @@
+
+/* =========================================================
+   TCASW — COMPLETE NAVBAR CSS
+   Display font : Unbounded
+   Body font    : Poppins
+   Primary      : #114C5A
+   Accent       : #FFC801
+========================================================= */
+
+:root {
+  --tcasw-primary: #114C5A;
+  --tcasw-primary-dark: #0B3540;
+  --tcasw-accent: #FFC801;
+  --tcasw-white: #FFFFFF;
+  --tcasw-dark: #172B36;
+  --tcasw-muted: #7A898D;
+
+  --tcasw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tcasw-transition: 0.35s ease;
+}
+
+/* =========================================================
+   01. NAVBAR ROOT
+========================================================= */
+
+.tcasw-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  z-index: 1000;
+
+  color: var(--nav-text, #FFFFFF);
+  background: transparent;
+
+  will-change: transform;
+  backface-visibility: hidden;
+
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease;
+}
+
+.tcasw-navbar.is-transparent {
+  --nav-text: #FFFFFF;
+  --nav-hover: #FFC801;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+.tcasw-navbar.is-solid,
+.tcasw-navbar.menu-open {
+  --nav-text: #FFC801;
+  --nav-hover: #FFFFFF;
+
+  background: var(--tcasw-primary);
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   02. NAVBAR CONTAINER
+========================================================= */
+
+.tcasw-navbar-container {
+  width: 100%;
+  max-width: 1600px;
+
+  min-height: 88px;
+
+  margin: 0 auto;
+  padding: 16px 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+}
+
+/* =========================================================
+   03. BRAND
+========================================================= */
+
+.tcasw-navbar-brand {
+  display: flex;
+  align-items: center;
+
+  color: var(--nav-text);
+  text-decoration: none;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+}
+
+.tcasw-navbar-brand:hover {
+  color: var(--nav-hover);
+}
+
+.tcasw-navbar-brand-full {
+  display: inline-block;
+}
+
+.tcasw-navbar-brand-short {
+  display: none;
+}
+
+/* =========================================================
+   04. DESKTOP NAVIGATION
+========================================================= */
+
+.tcasw-navbar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 28px;
+}
+
+.tcasw-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 10px 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--nav-text);
+  text-decoration: none;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.tcasw-nav-link:hover,
+.tcasw-nav-link.active {
+  color: var(--nav-hover);
+}
+
+.tcasw-nav-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--tcasw-accent);
+
+  transition: width 0.3s ease;
+}
+
+.tcasw-nav-link:hover::after,
+.tcasw-nav-link.active::after {
+  width: 100%;
+}
+
+.tcasw-dropdown-trigger svg {
+  transition: transform 0.3s ease;
+}
+
+.tcasw-dropdown-trigger.active svg {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   05. DESKTOP LOGIN
+========================================================= */
+
+.tcasw-nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 95px;
+  padding: 11px 23px;
+
+  border: 1px solid var(--tcasw-accent);
+  border-radius: 3px;
+
+  background: var(--tcasw-accent);
+  color: var(--tcasw-primary);
+
+  text-decoration: none;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.tcasw-nav-login:hover {
+  background: transparent;
+  color: var(--nav-text);
+  border-color: var(--nav-text);
+}
+
+/* =========================================================
+   06. DESKTOP BACKDROP
+========================================================= */
+
+.tcasw-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+
+  background: rgba(8, 25, 30, 0.32);
+
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+.tcasw-nav-backdrop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+/* =========================================================
+   07. DESKTOP MEGA MENU
+========================================================= */
+
+.tcasw-mega-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+
+  width: 90%;
+  max-width: 1450px;
+
+  max-height: calc(100vh - 125px);
+  max-height: calc(100svh - 125px);
+
+  padding: 32px;
+
+  background: #FFFFFF;
+  color: var(--tcasw-dark);
+
+  border: 1px solid rgba(17, 76, 90, 0.08);
+  border-radius: 12px;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: #B8C9C7 transparent;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(-50%, 18px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.35s var(--tcasw-ease);
+
+  z-index: 1002;
+}
+
+.tcasw-mega-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translate(-50%, 0);
+}
+
+.tcasw-mega-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tcasw-mega-menu::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0;
+}
+
+.tcasw-mega-menu::-webkit-scrollbar-thumb {
+  background: #B8C9C7;
+  border-radius: 20px;
+}
+
+.tcasw-mega-menu::-webkit-scrollbar-thumb:hover {
+  background: var(--tcasw-primary);
+}
+
+/* =========================================================
+   08. MEGA MENU HEADING
+========================================================= */
+
+.tcasw-mega-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.tcasw-mega-eyebrow {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #7B9297;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.tcasw-mega-heading h3 {
+  margin: 0;
+
+  color: var(--tcasw-primary);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.tcasw-mega-heading p {
+  margin: 8px 0 0;
+
+  color: #7A898D;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tcasw-mega-count,
+.tcasw-mega-card-number,
+.tcasw-mega-footer {
+  display: none;
+}
+
+/* =========================================================
+   09. DESKTOP MEGA MENU GRID
+========================================================= */
+
+.tcasw-mega-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+  width: 100%;
+}
+
+.tcasw-mega-card {
+  position: relative;
+  display: block;
+
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+
+  border-radius: 8px;
+  overflow: hidden;
+
+  outline: none;
+}
+
+.tcasw-mega-card-image {
+  position: relative;
+
+  width: 100%;
+  height: 230px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background-color: #31545B;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(10, 35, 40, 0.05) 0%,
+      rgba(10, 35, 40, 0.2) 40%,
+      rgba(10, 35, 40, 0.85) 100%
+    ),
+    var(--card-image);
+
+  background-size: cover;
+  background-position: center;
+
+  transition:
+    filter 0.3s ease,
+    transform 0.5s ease;
+}
+
+.tcasw-mega-card:hover .tcasw-mega-card-image {
+  filter: saturate(1.12);
+}
+
+.tcasw-mega-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(12, 34, 39, 0.05) 0%,
+    rgba(12, 34, 39, 0.1) 35%,
+    rgba(12, 34, 39, 0.82) 100%
+  );
+
+  transition: background 0.3s ease;
+}
+
+.tcasw-mega-card:hover .tcasw-mega-card-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 76, 90, 0.08),
+    rgba(17, 76, 90, 0.9)
+  );
+}
+
+.tcasw-mega-card-arrow {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--tcasw-primary);
+  background: var(--tcasw-accent);
+
+  border-radius: 50%;
+
+  opacity: 0;
+  transform: translate(-5px, 5px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-mega-card:hover .tcasw-mega-card-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.tcasw-mega-card-content {
+  position: absolute;
+
+  left: 22px;
+  right: 30px;
+  bottom: 20px;
+
+  z-index: 2;
+}
+
+.tcasw-mega-card-content span {
+  display: block;
+  margin-bottom: 8px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+
+.tcasw-mega-card-content h4 {
+  margin: 0;
+
+  color: #FFFFFF;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   10. DESKTOP CARD PROGRESS
+========================================================= */
+
+.tcasw-mega-progress {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 3px;
+
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 3;
+}
+
+.tcasw-mega-progress span {
+  display: block;
+
+  width: 100%;
+  height: 0%;
+
+  background: var(--tcasw-accent);
+}
+
+.tcasw-mega-menu.is-open
+.tcasw-mega-progress span {
+  animation: tcaswProgressFill 1.2s ease forwards;
+  animation-delay: calc(var(--card-index) * 0.12s);
+}
+
+@keyframes tcaswProgressFill {
+  from {
+    height: 0%;
+  }
+
+  to {
+    height: 100%;
+  }
+}
+
+/* =========================================================
+   11. MOBILE TOGGLE
+========================================================= */
+
+.tcasw-navbar-toggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--nav-text);
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-navbar-toggle:hover {
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   12. MOBILE NAVIGATION PANEL
+========================================================= */
+
+.tcasw-mobile-navigation {
+  display: none;
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  width: 100%;
+
+  max-height: calc(100vh - 88px);
+  max-height: calc(100svh - 88px);
+
+  padding: 0 5%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  background: var(--tcasw-primary);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-12px);
+
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease,
+    transform 0.5s var(--tcasw-ease);
+}
+
+.tcasw-mobile-navigation.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+}
+
+.tcasw-mobile-navigation-inner {
+  width: 100%;
+  max-width: 700px;
+
+  margin: 0 auto;
+  padding: 12px 0 30px;
+}
+
+/* =========================================================
+   13. MOBILE MAIN LINKS
+========================================================= */
+
+.tcasw-mobile-link {
+  position: relative;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 2px;
+
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+  background: transparent;
+  color: var(--tcasw-accent);
+
+  text-align: left;
+  text-decoration: none;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(27px, 7vw, 39px);
+  font-weight: 400;
+  line-height: 1.45;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    font-size 0.35s var(--tcasw-ease),
+    padding 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.tcasw-mobile-link:hover {
+  color: #FFFFFF;
+}
+
+.tcasw-mobile-link > svg {
+  flex-shrink: 0;
+
+  opacity: 0;
+
+  transform: translate(-7px, 7px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-mobile-link:hover > svg {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ACTIVE NORMAL LINK */
+
+.tcasw-mobile-link.is-active {
+  color: #FFFFFF;
+
+  font-size: clamp(30px, 7.7vw, 43px);
+  font-weight: 500;
+}
+
+.tcasw-mobile-link.is-active::after {
+  content: "";
+
+  position: absolute;
+  bottom: 5px;
+  left: 2px;
+
+  width: 42px;
+  height: 2px;
+
+  background: var(--tcasw-accent);
+
+  animation: tcaswActiveUnderline 0.45s
+    var(--tcasw-ease) both;
+}
+
+.tcasw-mobile-link.is-active > svg {
+  opacity: 1;
+  color: var(--tcasw-accent);
+}
+
+@keyframes tcaswActiveUnderline {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 42px;
+  }
+}
+
+/* =========================================================
+   14. MOBILE DROPDOWN MAIN ITEM
+========================================================= */
+
+.tcasw-mobile-dropdown {
+  position: relative;
+
+  width: 100%;
+  margin-bottom: 10px;
+
+  border: none;
+}
+
+.tcasw-mobile-dropdown > .tcasw-mobile-link {
+  width: 100%;
+  margin-bottom: 0;
+
+  border-bottom: none;
+
+  color: #FFFFFF;
+}
+
+.tcasw-mobile-dropdown.is-open
+> .tcasw-mobile-link {
+  color: var(--tcasw-accent);
+
+  font-size: clamp(30px, 7.7vw, 43px);
+  font-weight: 500;
+}
+
+.tcasw-mobile-dropdown-icon {
+  flex-shrink: 0;
+
+  width: 23px;
+  height: 23px;
+
+  opacity: 0.8;
+
+  color: #FFFFFF;
+
+  transition:
+    transform 0.5s var(--tcasw-ease),
+    color 0.3s ease;
+}
+
+.tcasw-mobile-dropdown.is-open
+.tcasw-mobile-dropdown-icon {
+  transform: rotate(180deg);
+  color: var(--tcasw-accent);
+}
+
+/* =========================================================
+   15. MOBILE DROPDOWN SEPARATOR
+========================================================= */
+
+.tcasw-mobile-dropdown.is-open::after {
+  content: "";
+
+  display: block;
+
+  width: 100%;
+  height: 1px;
+
+  margin: 13px 0 18px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.02)
+  );
+
+  animation: tcaswSeparatorIn 0.45s ease both;
+}
+
+@keyframes tcaswSeparatorIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.75);
+    transform-origin: left;
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================
+   16. MOBILE ACCORDION ANIMATION
+========================================================= */
+
+.tcasw-mobile-submenu-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    grid-template-rows 0.55s var(--tcasw-ease),
+    opacity 0.35s ease,
+    visibility 0.55s ease;
+}
+
+.tcasw-mobile-dropdown.is-open
+.tcasw-mobile-submenu-wrap {
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+  visibility: visible;
+}
+
+.tcasw-mobile-submenu-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =========================================================
+   17. MOBILE SUBMENU LIST
+========================================================= */
+
+.tcasw-mobile-submenu {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0 0 15px;
+  padding: 8px 12px 10px 17px;
+
+  background: transparent;
+
+  border-left: 2px solid var(--tcasw-accent);
+  border-radius: 0;
+}
+
+.tcasw-mobile-submenu-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 49px;
+  padding: 10px 5px;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+
+  text-align: left;
+  text-decoration: none;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(10px);
+
+  transition:
+    color 0.3s ease,
+    opacity 0.35s ease,
+    transform 0.4s var(--tcasw-ease),
+    padding 0.3s ease;
+}
+
+.tcasw-mobile-dropdown.is-open
+.tcasw-mobile-submenu-link {
+  opacity: 1;
+  transform: translateY(0);
+
+  transition-delay:
+    calc(var(--mobile-item-index) * 45ms);
+}
+
+.tcasw-mobile-submenu-link:last-child {
+  border-bottom: none;
+}
+
+.tcasw-mobile-submenu-link:hover,
+.tcasw-mobile-submenu-link.is-selected {
+  color: var(--tcasw-accent);
+  padding-left: 10px;
+}
+
+.tcasw-mobile-submenu-index {
+  min-width: 23px;
+
+  color: rgba(255, 200, 1, 0.65);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.tcasw-mobile-submenu-name {
+  flex: 1;
+}
+
+.tcasw-mobile-submenu-arrow {
+  flex-shrink: 0;
+
+  opacity: 0;
+
+  color: var(--tcasw-accent);
+
+  transform: translate(-5px, 5px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-mobile-submenu-link:hover
+.tcasw-mobile-submenu-arrow,
+.tcasw-mobile-submenu-link.is-selected
+.tcasw-mobile-submenu-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* =========================================================
+   18. MOBILE PROFILE CARD CONTAINER
+========================================================= */
+
+.tcasw-mobile-profile-card-container {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    grid-template-rows 0.45s var(--tcasw-ease),
+    opacity 0.35s ease,
+    visibility 0.45s ease;
+}
+
+.tcasw-mobile-profile-card-container.has-selection {
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================================
+   19. MOBILE PROFILE CARD
+========================================================= */
+
+.tcasw-mobile-profile-card {
+  min-height: 0;
+  overflow: hidden;
+
+  margin: 0 0 20px;
+
+  border-radius: 12px;
+
+  background: #203D44;
+
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s var(--tcasw-ease);
+}
+
+.tcasw-mobile-profile-card-container.has-selection
+.tcasw-mobile-profile-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.tcasw-mobile-profile-card-link {
+  display: block;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+/* PROFILE IMAGE */
+
+.tcasw-mobile-profile-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background-color: #31545B;
+  background-position: center;
+  background-size: cover;
+}
+
+.tcasw-mobile-profile-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.08) 35%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+/* PROFILE EYEBROW */
+
+.tcasw-mobile-profile-eyebrow {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+/* PROFILE TITLE */
+
+.tcasw-mobile-profile-image-heading {
+  position: absolute;
+
+  left: 18px;
+  right: 55px;
+  bottom: 18px;
+}
+
+.tcasw-mobile-profile-image-heading h3 {
+  margin: 0 0 5px;
+
+  color: #FFFFFF;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(16px, 4vw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tcasw-mobile-profile-image-heading span {
+  color: rgba(255, 255, 255, 0.8);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+}
+
+/* PROFILE ARROW */
+
+.tcasw-mobile-profile-arrow {
+  position: absolute;
+  right: 17px;
+  bottom: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  color: var(--tcasw-primary);
+  background: var(--tcasw-accent);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.tcasw-mobile-profile-card-link:hover
+.tcasw-mobile-profile-arrow {
+  transform: translate(3px, -3px);
+  background: #FFFFFF;
+}
+
+/* PROFILE DESCRIPTION */
+
+.tcasw-mobile-profile-content {
+  padding: 15px 17px 18px;
+
+  background: #203D44;
+}
+
+.tcasw-mobile-profile-content h4 {
+  margin: 0 0 8px;
+
+  color: #FFFFFF;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tcasw-mobile-profile-content p {
+  margin: 0 0 14px;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* PROFILE CTA */
+
+.tcasw-mobile-profile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--tcasw-accent);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  transition: gap 0.3s ease;
+}
+
+.tcasw-mobile-profile-card-link:hover
+.tcasw-mobile-profile-cta {
+  gap: 12px;
+}
+
+/* =========================================================
+   20. MOBILE LOGIN
+========================================================= */
+
+.tcasw-mobile-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  width: 100%;
+
+  margin-top: 25px;
+  padding: 16px 19px;
+
+  border: 1px solid var(--tcasw-accent);
+  border-radius: 4px;
+
+  background: var(--tcasw-accent);
+  color: var(--tcasw-primary);
+
+  text-decoration: none;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-mobile-login:hover {
+  background: transparent;
+  color: var(--tcasw-accent);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   21. MOBILE FOOTER
+========================================================= */
+
+.tcasw-mobile-footer {
+  margin-top: auto;
+  padding-top: 65px;
+}
+
+.tcasw-mobile-footer-address {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin-bottom: 25px;
+}
+
+.tcasw-mobile-footer-address p,
+.tcasw-mobile-footer-address span {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.tcasw-mobile-footer-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding-bottom: 7px;
+
+  color: #FFFFFF;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.tcasw-mobile-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 35px;
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+}
+
+/* =========================================================
+   22. TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1150px) {
+
+  .tcasw-navbar-container {
+    gap: 20px;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .tcasw-navbar-navigation {
+    gap: 19px;
+  }
+
+  .tcasw-navbar-brand {
+    font-size: 13px;
+  }
+
+  .tcasw-navbar-brand-full {
+    display: none;
+  }
+
+  .tcasw-navbar-brand-short {
+    display: inline-block;
+    font-size: 18px;
+  }
+
+  .tcasw-mega-menu {
+    width: 90%;
+
+    max-height: calc(100vh - 110px);
+    max-height: calc(100svh - 110px);
+
+    padding: 26px;
+  }
+
+  .tcasw-mega-card-image {
+    height: 210px;
+  }
+}
+
+/* =========================================================
+   23. MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 850px) {
+
+  .tcasw-navbar-container {
+    min-height: 76px;
+    padding: 12px 6%;
+  }
+
+  .tcasw-navbar-navigation {
+    display: none;
+  }
+
+  .tcasw-navbar-toggle {
+    display: flex;
+  }
+
+  .tcasw-navbar-brand-full {
+    display: none;
+  }
+
+  .tcasw-navbar-brand-short {
+    display: inline-block;
+    font-size: 19px;
+  }
+
+  .tcasw-mobile-navigation {
+    display: block;
+
+    height: calc(100vh - 76px);
+    height: calc(100svh - 76px);
+
+    max-height: none;
+
+    padding: 0 7%;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .tcasw-mobile-navigation-inner {
+    min-height: 100%;
+
+    padding: 65px 0 28px;
+  }
+
+  .tcasw-nav-backdrop,
+  .tcasw-mega-menu {
+    display: none;
+  }
+
+  .tcasw-mobile-link {
+    width: 100%;
+
+    padding: 10px 0;
+    margin-bottom: 10px;
+
+    border-bottom: none;
+
+    color: rgba(255, 255, 255, 0.92);
+
+    font-size: clamp(27px, 7vw, 39px);
+    font-weight: 400;
+  }
+
+  .tcasw-mobile-link.is-active {
+    color: var(--tcasw-accent);
+
+    font-size: clamp(30px, 7.7vw, 43px);
+    font-weight: 500;
+  }
+
+  .tcasw-mobile-link.is-active::after {
+    bottom: 5px;
+    left: 0;
+  }
+
+  .tcasw-mobile-dropdown {
+    margin-bottom: 10px;
+  }
+
+  .tcasw-mobile-dropdown > .tcasw-mobile-link {
+    margin-bottom: 0;
+  }
+
+  .tcasw-mobile-submenu {
+    margin-bottom: 15px;
+  }
+
+  .tcasw-mobile-footer {
+    padding-top: 65px;
+  }
+
+  .tcasw-mobile-login {
+    margin-top: 20px;
+  }
+}
+
+/* =========================================================
+   24. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .tcasw-navbar-container {
+    min-height: 68px;
+    padding: 10px 6%;
+  }
+
+  .tcasw-navbar-brand-short {
+    font-size: 17px;
+  }
+
+  .tcasw-navbar-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tcasw-mobile-navigation {
+    height: calc(100vh - 68px);
+    height: calc(100svh - 68px);
+  }
+
+  .tcasw-mobile-navigation-inner {
+    padding-top: 55px;
+    padding-bottom: 25px;
+  }
+
+  .tcasw-mobile-link {
+    font-size: 29px;
+    margin-bottom: 8px;
+  }
+
+  .tcasw-mobile-link.is-active {
+    font-size: 33px;
+  }
+
+  .tcasw-mobile-dropdown.is-open
+  > .tcasw-mobile-link {
+    font-size: 33px;
+  }
+
+  .tcasw-mobile-submenu-link {
+    min-height: 47px;
+    font-size: 13px;
+  }
+
+  .tcasw-mobile-profile-card {
+    border-radius: 10px;
+  }
+
+  .tcasw-mobile-profile-content {
+    padding: 13px 14px 16px;
+  }
+
+  .tcasw-mobile-profile-image-heading h3 {
+    font-size: 16px;
+  }
+
+  .tcasw-mobile-login {
+    font-size: 13px;
+  }
+
+  .tcasw-mobile-footer {
+    padding-top: 50px;
+  }
+}
+
+/* =========================================================
+   25. ACCESSIBILITY
+========================================================= */
+
+.tcasw-navbar a:focus-visible,
+.tcasw-navbar button:focus-visible {
+  outline: 2px solid var(--tcasw-accent);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tcasw-navbar,
+  .tcasw-navbar *,
+  .tcasw-mobile-navigation,
+  .tcasw-nav-backdrop,
+  .tcasw-mega-menu {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+
+
+/* =========================================================
+   TCASW NAVBAR — THEME
+========================================================= */
+
+:root {
+  --tcasw-primary: #114C5A;
+  --tcasw-primary-dark: #0B3540;
+  --tcasw-accent: #FFC801;
+
+  --tcasw-white: #FFFFFF;
+  --tcasw-dark: #172B36;
+  --tcasw-muted: #7A898D;
+
+  --tcasw-green: #879D78;
+  --tcasw-green-light: #E9EFE5;
+
+  --tcasw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   01. NAVBAR ROOT
+========================================================= */
+
+.tcasw-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  z-index: 1000;
+
+  color: var(--nav-text, #FFFFFF);
+  background: transparent;
+
+  will-change: transform;
+  backface-visibility: hidden;
+
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease;
+}
+
+/* HOME PAGE — TOP / TRANSPARENT */
+
+.tcasw-navbar.is-transparent {
+  --nav-text: #FFFFFF;
+  --nav-hover: #FFC801;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+/* INNER PAGES — TOP / WHITE */
+
+.tcasw-navbar.is-light {
+  --nav-text: #172B36;
+  --nav-hover: #114C5A;
+
+  color: #172B36;
+  background: #FFFFFF;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.tcasw-navbar.is-light .tcasw-navbar-brand,
+.tcasw-navbar.is-light .tcasw-nav-link,
+.tcasw-navbar.is-light .tcasw-navbar-toggle {
+  color: #172B36;
+}
+
+.tcasw-navbar.is-light .tcasw-nav-link:hover,
+.tcasw-navbar.is-light .tcasw-nav-link.active,
+.tcasw-navbar.is-light .tcasw-navbar-brand:hover {
+  color: #114C5A;
+}
+
+/* SCROLLED — TEAL GREEN */
+
+.tcasw-navbar.is-solid,
+.tcasw-navbar.menu-open {
+  --nav-text: #FFC801;
+  --nav-hover: #FFFFFF;
+
+  color: #FFC801;
+  background: #114C5A;
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   02. DESKTOP NAVIGATION
+========================================================= */
+
+.tcasw-navbar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+}
+
+.tcasw-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 10px 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--nav-text);
+  text-decoration: none;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.tcasw-nav-link:hover,
+.tcasw-nav-link.active {
+  color: var(--nav-hover);
+}
+
+.tcasw-nav-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--tcasw-accent);
+
+  transition: width 0.3s ease;
+}
+
+.tcasw-nav-link:hover::after,
+.tcasw-nav-link.active::after {
+  width: 100%;
+}
+
+.tcasw-dropdown-trigger svg {
+  transition: transform 0.3s ease;
+}
+
+.tcasw-dropdown-trigger.active svg {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   03. DESKTOP MEGA MENU — GREEN THEME
+========================================================= */
+
+.tcasw-mega-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+
+  width: 90%;
+  max-width: 1450px;
+
+  max-height: calc(100vh - 125px);
+  max-height: calc(100svh - 125px);
+
+  padding: 32px;
+
+  background: #114C5A;
+  color: #FFFFFF;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.22);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(-50%, 18px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.35s var(--tcasw-ease);
+
+  z-index: 1002;
+}
+
+.tcasw-mega-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translate(-50%, 0);
+}
+
+.tcasw-mega-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tcasw-mega-menu::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0;
+}
+
+.tcasw-mega-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+}
+
+.tcasw-mega-menu::-webkit-scrollbar-thumb:hover {
+  background: var(--tcasw-accent);
+}
+
+/* =========================================================
+   04. MEGA MENU HEADING
+========================================================= */
+
+.tcasw-mega-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.tcasw-mega-eyebrow {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--tcasw-accent);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.tcasw-mega-heading h3 {
+  margin: 0;
+
+  color: #FFFFFF;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.tcasw-mega-heading p {
+  margin: 8px 0 0;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   05. MEGA MENU CARDS
+========================================================= */
+
+.tcasw-mega-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+  width: 100%;
+}
+
+.tcasw-mega-card {
+  position: relative;
+  display: block;
+
+  min-width: 0;
+
+  color: inherit;
+  text-decoration: none;
+
+  border-radius: 8px;
+  overflow: hidden;
+
+  outline: none;
+}
+
+.tcasw-mega-card-image {
+  position: relative;
+
+  width: 100%;
+  height: 230px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background-color: #31545B;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(10, 35, 40, 0.05) 0%,
+      rgba(10, 35, 40, 0.2) 40%,
+      rgba(10, 35, 40, 0.85) 100%
+    ),
+    var(--card-image);
+
+  background-size: cover;
+  background-position: center;
+
+  transition: filter 0.3s ease;
+}
+
+.tcasw-mega-card:hover .tcasw-mega-card-image {
+  filter: saturate(1.12);
+}
+
+.tcasw-mega-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(12, 34, 39, 0.05) 0%,
+    rgba(12, 34, 39, 0.1) 35%,
+    rgba(12, 34, 39, 0.82) 100%
+  );
+
+  transition: background 0.3s ease;
+}
+
+.tcasw-mega-card:hover .tcasw-mega-card-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 76, 90, 0.08),
+    rgba(17, 76, 90, 0.9)
+  );
+}
+
+.tcasw-mega-card-arrow {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--tcasw-primary);
+  background: var(--tcasw-accent);
+
+  border-radius: 50%;
+
+  opacity: 0;
+  transform: translate(-5px, 5px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-mega-card:hover .tcasw-mega-card-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.tcasw-mega-card-content {
+  position: absolute;
+
+  left: 22px;
+  right: 30px;
+  bottom: 20px;
+
+  z-index: 2;
+}
+
+.tcasw-mega-card-content span {
+  display: block;
+  margin-bottom: 8px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+
+.tcasw-mega-card-content h4 {
+  margin: 0;
+
+  color: #FFFFFF;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   06. CARD PROGRESS
+========================================================= */
+
+.tcasw-mega-progress {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 3px;
+
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 3;
+}
+
+.tcasw-mega-progress span {
+  display: block;
+
+  width: 100%;
+  height: 0%;
+
+  background: var(--tcasw-accent);
+}
+
+.tcasw-mega-menu.is-open
+.tcasw-mega-progress span {
+  animation: tcaswProgressFill 1.2s ease forwards;
+  animation-delay: calc(var(--card-index) * 0.12s);
+}
+
+@keyframes tcaswProgressFill {
+  from {
+    height: 0%;
+  }
+
+  to {
+    height: 100%;
+  }
+}
+
+/* =========================================================
+   07. MOBILE MENU OPEN
+========================================================= */
+
+.tcasw-navbar-toggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--nav-text);
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tcasw-navbar-toggle:hover {
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   08. MOBILE NAVIGATION PANEL
+========================================================= */
+
+.tcasw-mobile-navigation {
+  display: none;
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  width: 100%;
+
+  max-height: calc(100vh - 88px);
+  max-height: calc(100svh - 88px);
+
+  padding: 0 5%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  background: var(--tcasw-primary);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-12px);
+
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease,
+    transform 0.5s var(--tcasw-ease);
+}
+
+.tcasw-mobile-navigation.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+}
+
+/* =========================================================
+   09. MOBILE SUBMENU THEME
+========================================================= */
+
+.tcasw-mobile-submenu {
+  background: rgba(255, 255, 255, 0.06);
+
+  border-left: 2px solid var(--tcasw-accent);
+  border-radius: 0;
+}
+
+.tcasw-mobile-submenu-link {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.tcasw-mobile-submenu-link:hover,
+.tcasw-mobile-submenu-link.is-selected {
+  color: var(--tcasw-accent);
+}
+
+.tcasw-mobile-submenu-index {
+  color: rgba(255, 200, 1, 0.75);
+}
+
+.tcasw-mobile-submenu-arrow {
+  color: var(--tcasw-accent);
+}
+
+/* =========================================================
+   10. DROPDOWN OPEN STATE
+========================================================= */
+
+.tcasw-navbar.has-mega-open {
+  --nav-text: #FFC801;
+  --nav-hover: #FFFFFF;
+
+  background: var(--tcasw-primary);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+}
+
+.tcasw-navbar.has-mega-open .tcasw-navbar-brand,
+.tcasw-navbar.has-mega-open .tcasw-nav-link,
+.tcasw-navbar.has-mega-open .tcasw-navbar-toggle {
+  color: #FFC801;
+}
+
+.tcasw-navbar.has-mega-open .tcasw-nav-link:hover,
+.tcasw-navbar.has-mega-open .tcasw-nav-link.active {
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   11. RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+  .tcasw-navbar-container {
+    gap: 20px;
+  }
+
+  .tcasw-navbar-brand {
+    font-size: 12px;
+  }
+
+  .tcasw-navbar-navigation {
+    gap: 19px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tcasw-navbar-container {
+    min-height: 78px;
+  }
+
+  .tcasw-navbar-brand-full {
+    display: none;
+  }
+
+  .tcasw-navbar-brand-short {
+    display: inline-block;
+  }
+
+  .tcasw-navbar-toggle {
+    display: flex;
+  }
+
+  .tcasw-navbar-navigation {
+    display: none;
+  }
+
+  .tcasw-mega-menu {
+    display: none;
+  }
+
+  .tcasw-mobile-navigation {
+    display: block;
+    max-height: calc(100vh - 78px);
+    max-height: calc(100svh - 78px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tcasw-navbar-container {
+    padding: 12px 5%;
+  }
+
+  .tcasw-mega-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tcasw-mega-card-image {
+    height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcasw-navbar,
+  .tcasw-mega-menu,
+  .tcasw-mega-card,
+  .tcasw-mobile-navigation {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   26. IMAGE CARD POSITIONING — TOP ALIGNED
+   Keep the subject visible from the top of each image.
+   The image area fills the card without stretching.
+========================================================= */
+
+/* Desktop mega-menu image cards */
+.tcasw-mega-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.tcasw-mega-card-image {
+  width: 100%;
+  height: clamp(210px, 19vw, 290px);
+  min-height: 210px;
+  flex: 0 0 auto;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat;
+}
+
+/* Support either background-image cards or real img elements */
+.tcasw-mega-card-image img,
+.tcasw-mega-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tcasw-mega-card-shade {
+  pointer-events: none;
+}
+
+.tcasw-mega-card-content {
+  z-index: 3;
+}
+
+/* Mobile selected-item preview */
+.tcasw-mobile-profile-card {
+  width: 100%;
+}
+
+.tcasw-mobile-profile-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 190px;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat;
+}
+
+.tcasw-mobile-profile-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@media (min-width: 851px) {
+  .tcasw-mega-card-grid {
+    align-items: stretch;
+  }
+
+  .tcasw-mega-card-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 850px) {
+  .tcasw-mobile-profile-card-container.has-selection {
+    min-width: 0;
+  }
+
+  .tcasw-mobile-profile-card,
+  .tcasw-mobile-profile-card-link {
+    width: 100%;
+  }
+
+  .tcasw-mobile-profile-image {
+    aspect-ratio: 16 / 9;
+    min-height: 180px;
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tcasw-mobile-profile-image {
+    aspect-ratio: 4 / 3;
+    min-height: 175px;
+    max-height: 240px;
+  }
+}
+
+
+/* =========================================================
+   28. IMAGE FRAME FIX — DESKTOP + MOBILE
+   Use real image elements so object-fit controls the crop
+   consistently across desktop and mobile cards.
+========================================================= */
+
+/* Desktop mega menu frame */
+.tcasw-mega-menu {
+  width: min(94vw, 1500px);
+  max-height: calc(100svh - 112px);
+  padding: clamp(18px, 2vw, 30px);
+}
+
+.tcasw-mega-heading {
+  margin-bottom: clamp(14px, 1.5vw, 22px);
+}
+
+.tcasw-mega-card-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(10px, 1.15vw, 17px);
+}
+
+/* The department menu has six items: use a balanced 3 x 2 grid. */
+.tcasw-mega-menu.is-departments .tcasw-mega-card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tcasw-mega-card {
+  display: block;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  isolation: isolate;
+}
+
+.tcasw-mega-card-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  isolation: isolate;
+  background: #31545B;
+  background-image: none !important;
+}
+
+.tcasw-mega-card-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.001);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcasw-mega-card:hover .tcasw-mega-card-photo,
+.tcasw-mega-card:focus-visible .tcasw-mega-card-photo {
+  transform: scale(1.07);
+}
+
+.tcasw-mega-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 31, 36, 0.02) 0%,
+    rgba(9, 31, 36, 0.12) 42%,
+    rgba(9, 31, 36, 0.82) 100%
+  );
+}
+
+.tcasw-mega-card-content {
+  z-index: 2;
+  left: clamp(12px, 1.25vw, 20px);
+  right: 14px;
+  bottom: clamp(12px, 1.25vw, 20px);
+}
+
+.tcasw-mega-card-content h4 {
+  font-size: clamp(11px, 0.9vw, 14px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tcasw-mega-card-content span {
+  font-size: clamp(8px, 0.65vw, 10px);
+}
+
+.tcasw-mega-card-arrow {
+  z-index: 3;
+}
+
+.tcasw-mega-progress {
+  z-index: 4;
+}
+
+/* Mobile feature card: same true-cover image treatment. */
+.tcasw-mobile-profile-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #31545B;
+  background-image: none !important;
+}
+
+.tcasw-mobile-profile-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.tcasw-mobile-profile-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.tcasw-mobile-profile-eyebrow,
+.tcasw-mobile-profile-image-heading,
+.tcasw-mobile-profile-arrow {
+  position: relative;
+  z-index: 2;
+}
+
+/* Smaller laptops: maintain generous image frames without overflow. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .tcasw-mega-menu {
+    width: 96vw;
+    padding: 18px;
+  }
+
+  .tcasw-mega-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tcasw-mega-menu:has(.tcasw-mega-card:nth-child(6))
+  .tcasw-mega-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 760px) {
+  .tcasw-mega-menu {
+    top: calc(100% + 6px);
+    max-height: calc(100svh - 96px);
+    padding: 16px 22px;
+  }
+
+  .tcasw-mega-heading {
+    margin-bottom: 12px;
+  }
+
+  .tcasw-mega-card,
+  .tcasw-mega-card-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 900px) {
+  .tcasw-mega-menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcasw-mega-card-photo {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   29. MANAGEMENT MENU — TALLER IMAGE CARDS
+   Keep the existing menu width and four-column layout;
+   increase only the card/menu height so portraits are easier
+   to see without changing the mobile menu.
+========================================================= */
+@media (min-width: 901px) {
+  .tcasw-mega-menu.is-management {
+    max-height: calc(100svh - 76px);
+    padding-top: clamp(22px, 2.2vw, 34px);
+    padding-bottom: clamp(22px, 2.2vw, 34px);
+  }
+
+  .tcasw-mega-menu.is-management .tcasw-mega-heading {
+    margin-bottom: clamp(18px, 1.8vw, 26px);
+  }
+
+  .tcasw-mega-menu.is-management .tcasw-mega-card,
+  .tcasw-mega-menu.is-management .tcasw-mega-card-image {
+    height: clamp(245px, 22vw, 310px);
+    min-height: 245px;
+    aspect-ratio: auto;
+  }
+
+  .tcasw-mega-menu.is-management .tcasw-mega-card-photo {
+    object-fit: cover;
+    object-position: center 24%;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .tcasw-mega-menu.is-management {
+    max-height: calc(100svh - 64px);
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .tcasw-mega-menu.is-management .tcasw-mega-card,
+  .tcasw-mega-menu.is-management .tcasw-mega-card-image {
+    height: clamp(220px, 31vh, 270px);
+    min-height: 220px;
+  }
+}
