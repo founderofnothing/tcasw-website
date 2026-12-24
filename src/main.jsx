@@ -5,12 +5,11 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
 import "./index.css";
-
-import "../src/styles/theme.css"
+import "../src/styles/theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/tcasw-website">
       <App />
     </BrowserRouter>
   </React.StrictMode>

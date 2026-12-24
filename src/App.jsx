@@ -16,40 +16,35 @@ const AppRoutes = () => {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+
         <Route path="/about" element={<AboutPage />} />
+
         <Route path="/gallery" element={<GalleryPage />} />
 
-           <Route
+        <Route
           path="/management/chairman"
           element={<ChairmanPage />}
         />
 
-             <Route
-          path="management/director"
+        <Route
+          path="/management/director"
           element={<DirectorPage />}
         />
-   
 
-            <Route
-          path="departments/commerce"
+        <Route
+          path="/departments/commerce"
           element={<Commerce />}
         />
 
-          <Route
-          path="departments/History"
+        <Route
+          path="/departments/history"
           element={<History />}
         />
 
-              <Route
-          path="TCASWGallery"
+        <Route
+          path="/tcaswgallery"
           element={<TCASWGallery />}
         />
-
-
-        {/* Future Pages */}
-        {/* <Route path="/about" element={<About />} /> */}
-        {/* <Route path="/admissions" element={<Admissions />} /> */}
-        {/* <Route path="/contact" element={<Contact />} /> */}
       </Route>
     </Routes>
   );
